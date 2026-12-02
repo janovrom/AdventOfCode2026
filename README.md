@@ -9,6 +9,6 @@ That's a selection sort on top of the program, that's it. he biggest caveat here
 
 Also I can get free performance evaluation using `dotnet build --tl:off -clp:PerformanceSummary`! `tl` for actually getting the input that get swallowed by my terminal.
 
-I've included more "optimized" version that first processes the data and then uses existing task for moving robot. The optimization is knowing that if we are in a state, the best option is to get all states (loops are the most expensive) and sweep them all at once. If there is no loop, just find second furthest waypoint from the distance matrix (and repeat if it is not found).
+I've included more "optimized" version that first processes the data and then uses existing task for moving robot. The optimization is knowing that if we are in a state, the best option is to get all states (loops are the most expensive) and sweep them all at once. If there is no loop, just find second furthest waypoint from the distance matrix (and repeat if it is not found). Which sounds like LINQ and groups, doesn't it?
 
 The input for these was also separated to its own task so that it's not included during operations like clean and can be used as arguments for other tasks.
