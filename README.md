@@ -20,3 +20,10 @@ This one was fun. Especially since we got a lot of example inputs upon which we 
 For the first part, my thinking was along these lines... Ok, it's a grid, it's a square. That's a diagonal from each point. Very simple solution. Except... it didn't work, yet I was sure the math is correct. Well, I copied the input twice into my input file.
 
 For part two, it was a bit harder. How can you rotate diagonal? Diagonal is never clearly rotated in 2D grid (that's why we get so many algorithms for drawing lines). Then I was thinking, ok we could draw a circle around it, but then how do you walk the circle and check? But you can circumscribe a circle around a square and all points then must lie on the circle. How to get the second point? In 2D it's just direction with one sign flipped. 
+
+## Day 04
+I was very confused at first, thinking about how to make binary searches, but then instead of search I though of creating a pattern from wildcards that just have to match each part in the barcode. Few overwrite rules and indexing issues later, I got the full set of test input running.
+
+But then came the dreaded input itself. It failed on two character one `gb`. Why? Indexing on pattern creation, I had less instead of less or equal. Haaa... Ok, but after that I had a number, but it was wrong answer. I added validation logic to check if the pattern truly matches and it did, yet the answer is wrong? Because msbuild (or my setup) reads all the input lines, puts it into property and msbuild will batch the items! And many of my inputs were repeated so I added `BarcodeCount="@(InputBarcodes->Count())"` and multiplied the pattern length by count.
+
+Part 2 was just scary, because I was using stackalloc. So I disabled length checking and ran it praying. It worked.
