@@ -27,3 +27,5 @@ I was very confused at first, thinking about how to make binary searches, but th
 But then came the dreaded input itself. It failed on two character one `gb`. Why? Indexing on pattern creation, I had less instead of less or equal. Haaa... Ok, but after that I had a number, but it was wrong answer. I added validation logic to check if the pattern truly matches and it did, yet the answer is wrong? Because msbuild (or my setup) reads all the input lines, puts it into property and msbuild will batch the items! And many of my inputs were repeated so I added `BarcodeCount="@(InputBarcodes->Count())"` and multiplied the pattern length by count.
 
 Part 2 was just scary, because I was using stackalloc. So I disabled length checking and ran it praying. It worked.
+
+EDIT: I run some simplification on the code. Still produces the same result; it was the original secondary check of correctness in `EvaluateBarcode` afterall. But the assignment was replaced with `ref` for direct change. Plus some display improvements.
