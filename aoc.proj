@@ -1,0 +1,51 @@
+<Project DefaultTargets="Inventory">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DayProject Include="day*\day*.csproj">
+      <InputFile>%(RootDir)%(Directory)input.txt</InputFile>
+      <TestInputDirectory>%(RootDir)%(Directory)</TestInputDirectory>
+    </DayProject>
+  </ItemGroup>
+
+  <Target Name="Inventory">
+    <Message Text="Advent of Code input inventory" Importance="Normal" />
+    <Message Condition="$([System.IO.Directory]::GetFiles('%(DayProject.TestInputDirectory)', 'test_input*.txt').Length) &gt; 0"
+             Text="%(DayProject.Filename): test_input=true; input=$([System.IO.File]::Exists('%(DayProject.InputFile)'))"
+             Importance="Normal" />
+    <Message Condition="$([System.IO.Directory]::GetFiles('%(DayProject.TestInputDirectory)', 'test_input*.txt').Length) == 0"
+             Text="%(DayProject.Filename): test_input=false; input=$([System.IO.File]::Exists('%(DayProject.InputFile)'))"
+             Importance="Normal" />
+  </Target>
+
+  <Target Name="RunTestInput">
+    <ItemGroup>
+      <TestDayProject Include="@(DayProject)"
+                      Condition="$([System.IO.Directory]::GetFiles('%(DayProject.TestInputDirectory)', 'test_input*.txt').Length) &gt; 0" />
+    </ItemGroup>
+    <Message Text="Running test inputs for all days..."
+             Importance="Normal" />
+    <MSBuild Projects="@(TestDayProject)"
+             Targets="RunTestInput"
+             Properties="Configuration=$(Configuration)"
+             BuildInParallel="false" />
+  </Target>
+
+  <Target Name="RunInput">
+    <ItemGroup>
+      <InputDayProject Include="@(DayProject)"
+                       Condition="$([System.IO.File]::Exists('%(DayProject.InputFile)'))" />
+    </ItemGroup>
+    <Message Text="Running inputs for all days..."
+             Importance="Normal" />
+    <MSBuild Projects="@(InputDayProject)"
+             Targets="RunInput"
+             Properties="Configuration=$(Configuration)"
+             BuildInParallel="false" />
+  </Target>
+
+  <Target Name="RunAll"
+          DependsOnTargets="RunTestInput;RunInput" />
+</Project>

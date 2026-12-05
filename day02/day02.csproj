@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -12,42 +11,40 @@
     <UpToDateCheckInput Include="RearrangeProgramTask.cs" />
   </ItemGroup>
 
-  <UsingTask TaskName="day02.MoveRobotTask" AssemblyFile="$(TargetPath)" />
-  <UsingTask TaskName="day02.RearrangeProgramTask" AssemblyFile="$(TargetPath)" />
-  <UsingTask TaskName="day02.RearrangeProgramOutputTask" AssemblyFile="$(TargetPath)" />
+  <UsingTask TaskName="day02.MoveRobotTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="day02.RearrangeProgramTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="day02.RearrangeProgramOutputTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
 
-  <Target Name="MoveRobot" AfterTargets="Build">
+  <Target Name="RunTestInput" DependsOnTargets="Build">
     <PropertyGroup>
-      <InputProgram>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/input.txt').TrimEnd())</InputProgram>
+      <InputProgram>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\test_input.txt').TrimEnd())</InputProgram>
     </PropertyGroup>
     <day02.MoveRobotTask Program="roygbv" />
     <day02.MoveRobotTask Program="vbgyor" />
     <day02.MoveRobotTask Program="vvvvvv" />
-    <day02.MoveRobotTask Program="$(InputProgram)" />
+    <Message Condition="'$(InputProgram)' == ''"
+             Text="test_input.txt is empty; skipping its input program."
+             Importance="Normal" />
+    <day02.MoveRobotTask Condition="'$(InputProgram)' != ''"
+                         Program="$(InputProgram)" />
   </Target>
 
-  <PropertyGroup>
-    <InputProgram>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/input.txt').TrimEnd())</InputProgram>
-  </PropertyGroup>
-
-  <Target Name="PrepareRearrangedPrograms" AfterTargets="Build">
+  <Target Name="RunInput" DependsOnTargets="Build">
+    <PropertyGroup>
+      <InputProgram>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\input.txt').TrimEnd())</InputProgram>
+    </PropertyGroup>
     <ItemGroup>
-      <Programs Include="vrvbvg" />
+      <!-- <Programs Include="vrvbvg" />
       <Programs Include="groovyyoyo" />
-      <Programs Include="roygbvroygbvroygbv" />
+      <Programs Include="roygbvroygbvroygbv" /> -->
       <Programs Include="$(InputProgram)" />
     </ItemGroup>
-  </Target>
 
-  <Target Name="RearrangeProgram" AfterTargets="PrepareRearrangedPrograms">
+    <day02.MoveRobotTask Program="$(InputProgram)" />
     <day02.RearrangeProgramTask Program="%(Programs.Identity)" />
-  </Target>
-
-  <Target Name="RearrangeProgramOutput" AfterTargets="PrepareRearrangedPrograms">
     <day02.RearrangeProgramOutputTask Program="%(Programs.Identity)">
       <Output TaskParameter="RearrangedProgram" ItemName="_RearrangedPrograms" />
     </day02.RearrangeProgramOutputTask>
-
     <day02.MoveRobotTask Program="%(_RearrangedPrograms.Identity)" />
   </Target>
 

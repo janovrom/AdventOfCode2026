@@ -21,7 +21,7 @@ public class ReadInputTask : Microsoft.Build.Utilities.Task
             Operations[i] = new TaskItem(operations[i]);
         }
 
-        Log.LogMessage(MessageImportance.High, $"Read {operations.Length} operations from input.");
+        Log.LogMessage(MessageImportance.Normal, $"Read {operations.Length} operations from input.");
 
         return true;
     }

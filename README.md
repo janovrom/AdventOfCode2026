@@ -34,3 +34,5 @@ EDIT: I run some simplification on the code. Still produces the same result; it 
 Straightforward and easy. Just keep the seen values so you don't iterate too much. This was nice use-case for .net 11 union types.
 
 The only issue was building this on Windows: the usual `-nodeReuse:false` didn't work and the msbuild was not able to overwrite the dll and failed. Flag `--disable-build-servers` worked here.
+
+Ok, so the current structure didn't work for me. Having issues with build, having to restart and provide flags is wrong. I've restructured the projects to have one runner project, all solutions are retrospectively class libraries and do not run the targets after build.

@@ -1,14 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <UsingTask TaskName="day03.SlidingSquareTask" AssemblyFile="$(TargetPath)" />
-  <UsingTask TaskName="day03.RotatedSlidingSquareTask" AssemblyFile="$(TargetPath)" />
+  <UsingTask TaskName="day03.SlidingSquareTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="day03.RotatedSlidingSquareTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
   
   <ItemGroup>
     <TestInputs Include="test_input_1.txt" ExpectedSquareCount="1" />
@@ -27,20 +26,17 @@
     <RotatedTestInputs Include="test_input_11.txt" ExpectedSquareCount="196" />
   </ItemGroup>
 
-  <Target Name="RunTests" AfterTargets="Build">
-    <Message Text="Running tests..." Importance="High" />
+  <Target Name="RunTestInput" DependsOnTargets="Build">
+    <Message Text="Running tests..." Importance="Normal" />
     <day03.SlidingSquareTask InputFile="%(TestInputs.Identity)" ExpectedSquareCount="%(TestInputs.ExpectedSquareCount)" />
-  </Target>
-
-  <Target Name="RunRotatedTests" AfterTargets="Build">
-    <Message Text="Running rotated tests..." Importance="High" />
+    <Message Text="Running rotated tests..." Importance="Normal" />
     <day03.RotatedSlidingSquareTask InputFile="%(RotatedTestInputs.Identity)" ExpectedSquareCount="%(RotatedTestInputs.ExpectedSquareCount)" />
   </Target>
 
-  <Target Name="RunSolution" AfterTargets="Build">
-    <Message Text="Running solution..." Importance="High" />
-    <day03.SlidingSquareTask InputFile="input.txt" />
-    <day03.RotatedSlidingSquareTask InputFile="input.txt" />
+  <Target Name="RunInput" DependsOnTargets="Build">
+    <Message Text="Running solution..." Importance="Normal" />
+    <day03.SlidingSquareTask InputFile="$(MSBuildProjectDirectory)\input.txt" />
+    <day03.RotatedSlidingSquareTask InputFile="$(MSBuildProjectDirectory)\input.txt" />
   </Target>
 
 </Project>

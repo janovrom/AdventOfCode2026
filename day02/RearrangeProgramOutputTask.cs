@@ -35,7 +35,7 @@ public class RearrangeProgramOutputTask : Microsoft.Build.Utilities.Task
 
         RearrangedProgram = rearranged;
 
-        Log.LogMessage(MessageImportance.High, $"Rearranged Program (Output): {RearrangedProgram}");
+        Log.LogMessage(MessageImportance.Normal, $"Rearranged Program (Output): {RearrangedProgram}");
 
         return true;
     }

@@ -1,13 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <UsingTask TaskName="day04.BarcodeReaderTask" AssemblyFile="$(TargetPath)" />
+  <UsingTask TaskName="day04.BarcodeReaderTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
   <UsingTask TaskName="SumIntegerItems"
              TaskFactory="RoslynCodeTaskFactory"
              AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
@@ -38,7 +37,7 @@
     </Task>
   </UsingTask>
 
-  <Target Name="ReadTestBarcodes" AfterTargets="Build">
+  <Target Name="RunTestInput" DependsOnTargets="Build">
     <ReadLinesFromFile File="$(MSBuildProjectDirectory)\test_input.txt">
       <Output TaskParameter="Lines" ItemName="InputLines" />
     </ReadLinesFromFile>
@@ -46,29 +45,7 @@
     <PropertyGroup>
       <TestBarcodes>@(InputLines)</TestBarcodes>
     </PropertyGroup>
-  </Target>
 
-  <Target Name="ReadInputBarcodes" AfterTargets="Build">
-    <ReadLinesFromFile File="$(MSBuildProjectDirectory)\input.txt">
-      <Output TaskParameter="Lines" ItemName="InputBarcodes" />
-    </ReadLinesFromFile>
-
-    <PropertyGroup>
-      <InputBarcodes>@(InputBarcodes)</InputBarcodes>
-    </PropertyGroup>
-  </Target>
-
-  <Target Name="ReadInputAsOneLine" AfterTargets="Build">
-    <ReadLinesFromFile File="$(MSBuildProjectDirectory)\input.txt">
-      <Output TaskParameter="Lines" ItemName="InputLine" />
-    </ReadLinesFromFile>
-
-    <PropertyGroup>
-      <InputAsOneLine>@(InputLine, '')</InputAsOneLine>
-    </PropertyGroup>
-  </Target>
-
-  <Target Name="RunTestBarcodes" DependsOnTargets="ReadTestBarcodes" AfterTargets="Build">
     <day04.BarcodeReaderTask ContainerBarcode="%(InputLines.Identity)">
       <Output TaskParameter="TotalPatternLength" ItemName="DecodedBarcodeLengths" />
     </day04.BarcodeReaderTask>
@@ -81,7 +58,11 @@
              Importance="High" />
   </Target>
 
-  <Target Name="RunInputBarcodes" DependsOnTargets="ReadInputBarcodes" AfterTargets="Build">
+  <Target Name="RunInput" DependsOnTargets="Build">
+    <ReadLinesFromFile File="$(MSBuildProjectDirectory)\input.txt">
+      <Output TaskParameter="Lines" ItemName="InputBarcodes" />
+    </ReadLinesFromFile>
+
     <day04.BarcodeReaderTask ContainerBarcode="%(InputBarcodes.Identity)" BarcodeCount="@(InputBarcodes->Count())">
       <Output TaskParameter="TotalPatternLength" ItemName="DecodedInputBarcodeLengths" />
     </day04.BarcodeReaderTask>
@@ -92,18 +73,18 @@
 
     <Message Text="Total input barcode length: $(TotalInputBarcodeLength)"
              Importance="High" />
-  </Target>
 
-  <Target Name="RunInputAsOneLine" DependsOnTargets="ReadInputAsOneLine" AfterTargets="Build">
-    <day04.BarcodeReaderTask ContainerBarcode="$(InputAsOneLine)" BarcodeCount="1">
+    <PropertyGroup>
+      <InputAsOneLine>@(InputBarcodes, '')</InputAsOneLine>
+    </PropertyGroup>
+    <day04.BarcodeReaderTask ContainerBarcode="$(InputAsOneLine)"
+                             BarcodeCount="1">
       <Output TaskParameter="TotalPatternLength" ItemName="DecodedInputAsOneLineLengths" />
     </day04.BarcodeReaderTask>
-
     <SumIntegerItems Items="@(DecodedInputAsOneLineLengths)">
-      <Output TaskParameter="Total" PropertyName="TotalInputAsOneLineLength" />
+      <Output TaskParameter="Total" PropertyName="TotalInputBarcodeLength" />
     </SumIntegerItems>
-
-    <Message Text="Total input as one line length: $(TotalInputAsOneLineLength)"
+    <Message Text="Total input barcode length: $(TotalInputBarcodeLength)"
              Importance="High" />
   </Target>
 

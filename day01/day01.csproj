@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <OutputType>Exe</OutputType>
         <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
@@ -26,24 +25,26 @@
         <UpToDateCheckInput Include="$(MSBuildThisFileDirectory)CountFirstX.cs" />
     </ItemGroup>
     
-    <Target Name="_RunCustomTask" AfterTargets="Build">
-        <LoadInputTask Path="test_input.txt">
+    <Target Name="RunTestInput" DependsOnTargets="Build">
+        <LoadInputTask Path="$(MSBuildProjectDirectory)\test_input.txt">
             <Output TaskParameter="CountItems" ItemName="TestCounts" />
         </LoadInputTask>
 
-        <Message Text="test_input.txt (descending)" Importance="High" />
+        <Message Text="test_input.txt (descending)" Importance="Normal" />
         <CountFirstX Counts="@(TestCounts)" Descending="true" />
-        <Message Text="test_input.txt (ascending)" Importance="High" />
+        <Message Text="test_input.txt (ascending)" Importance="Normal" />
         <CountFirstX Counts="@(TestCounts)" Descending="false" />
+    </Target>
 
-        <LoadInputTask Path="input.txt">
+    <Target Name="RunInput" DependsOnTargets="Build">
+        <LoadInputTask Path="$(MSBuildProjectDirectory)\input.txt">
             <Output TaskParameter="CountItems" ItemName="InputCounts" />
         </LoadInputTask>
 
-        <Message Text="input.txt (descending)" Importance="High" />
+        <Message Text="input.txt (descending)" Importance="Normal" />
         <CountFirstX Counts="@(InputCounts)" Descending="true" />
-        <Message Text="input.txt (ascending)" Importance="High" />
+        <Message Text="input.txt (ascending)" Importance="Normal" />
         <CountFirstX Counts="@(InputCounts)" Descending="false" />
     </Target>
-    
+
 </Project>

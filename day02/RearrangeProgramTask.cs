@@ -53,7 +53,7 @@ public class RearrangeProgramTask : Microsoft.Build.Utilities.Task
             currentIndex += 1;
         }
 
-        Log.LogMessage(MessageImportance.High, $"Rearranged Program: {new string(programSpan)}");
+        Log.LogMessage(MessageImportance.Normal, $"Rearranged Program: {new string(programSpan)}");
         
         currentWaypoint = Utils.R; // Reset current waypoint before calculating total distance
         foreach (var wp in programSpan)

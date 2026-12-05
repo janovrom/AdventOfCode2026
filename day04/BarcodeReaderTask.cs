@@ -18,7 +18,7 @@ public class BarcodeReaderTask : Microsoft.Build.Utilities.Task
     {
         if (ContainerBarcode.Length > 2048)
         {
-            Log.LogWarning("Container barcode is too long. Limiting pattern to 2048 characters.");
+            Log.LogMessage(MessageImportance.Normal, "Container barcode is too long. Limiting pattern to 2048 characters.");
         }
 
         string displayBarcode = ContainerBarcode;
@@ -27,7 +27,7 @@ public class BarcodeReaderTask : Microsoft.Build.Utilities.Task
             displayBarcode = ContainerBarcode[..64];
         }
         
-        Log.LogMessage(MessageImportance.High, $"Starting to decode barcode {displayBarcode}");
+        Log.LogMessage(MessageImportance.Normal, $"Starting to decode barcode {displayBarcode}");
 
         Span<char> pattern = stackalloc char[Math.Min(2048, ContainerBarcode.Length)];
         for (int patternLength = 1; patternLength <= ContainerBarcode.Length; patternLength++)
@@ -39,7 +39,7 @@ public class BarcodeReaderTask : Microsoft.Build.Utilities.Task
             {
                 TotalPatternLength = patternLength * BarcodeCount;
 
-                Log.LogMessage(MessageImportance.High, $"Decoded pattern of length {patternLength} for barcode {displayBarcode}");
+                Log.LogMessage(MessageImportance.Normal, $"Decoded pattern of length {patternLength} for barcode {displayBarcode}");
 
                 return true;
             }
