@@ -29,3 +29,8 @@ But then came the dreaded input itself. It failed on two character one `gb`. Why
 Part 2 was just scary, because I was using stackalloc. So I disabled length checking and ran it praying. It worked.
 
 EDIT: I run some simplification on the code. Still produces the same result; it was the original secondary check of correctness in `EvaluateBarcode` afterall. But the assignment was replaced with `ref` for direct change. Plus some display improvements.
+
+## Day 05
+Straightforward and easy. Just keep the seen values so you don't iterate too much. This was nice use-case for .net 11 union types.
+
+The only issue was building this on Windows: the usual `-nodeReuse:false` didn't work and the msbuild was not able to overwrite the dll and failed. Flag `--disable-build-servers` worked here.

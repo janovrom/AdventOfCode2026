@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <UsingTask TaskName="day05.EvaluateOperationTask" AssemblyFile="$(TargetPath)" />
+  <UsingTask TaskName="day05.ReadInputTask" AssemblyFile="$(TargetPath)" />
+  <UsingTask TaskName="day05.UnlimitedEvaluateOperationTask" AssemblyFile="$(TargetPath)" />
+
+  <PropertyGroup>
+    <TestOperationString>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/test_input.txt').Trim())</TestOperationString>
+    <InputOperationString>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/input.txt').Trim())</InputOperationString>
+  </PropertyGroup>
+
+  <Target Name="_EvaluateTestValue" AfterTargets="Build">
+    <day05.ReadInputTask OperationString="$(TestOperationString)">
+      <Output TaskParameter="Operations" ItemName="_OperationsForValue" />
+    </day05.ReadInputTask>
+
+    <day05.EvaluateOperationTask Operations="@(_OperationsForValue)">
+    </day05.EvaluateOperationTask>
+
+    <day05.UnlimitedEvaluateOperationTask Operations="@(_OperationsForValue)">
+    </day05.UnlimitedEvaluateOperationTask>
+  </Target>
+
+  <Target Name="_EvaluateInputValue" AfterTargets="Build">
+    <day05.ReadInputTask OperationString="$(InputOperationString)">
+      <Output TaskParameter="Operations" ItemName="_OperationsForValue" />
+    </day05.ReadInputTask>
+
+    <day05.EvaluateOperationTask Operations="@(_OperationsForValue)">
+    </day05.EvaluateOperationTask>
+      
+    <day05.UnlimitedEvaluateOperationTask Operations="@(_OperationsForValue)">
+    </day05.UnlimitedEvaluateOperationTask>
+  </Target>
+    
+</Project>
