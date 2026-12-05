@@ -1,6 +1,7 @@
 <Project DefaultTargets="Inventory">
   <PropertyGroup>
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Day Condition="'$(Day)' == ''"></Day>
   </PropertyGroup>
 
   <ItemGroup>
@@ -11,22 +12,27 @@
   </ItemGroup>
 
   <Target Name="Inventory">
-    <Message Text="Advent of Code input inventory" Importance="Normal" />
+    <Message Text="Advent of Code input inventory" Importance="High" />
     <Message Condition="$([System.IO.Directory]::GetFiles('%(DayProject.TestInputDirectory)', 'test_input*.txt').Length) &gt; 0"
              Text="%(DayProject.Filename): test_input=true; input=$([System.IO.File]::Exists('%(DayProject.InputFile)'))"
-             Importance="Normal" />
+             Importance="High" />
     <Message Condition="$([System.IO.Directory]::GetFiles('%(DayProject.TestInputDirectory)', 'test_input*.txt').Length) == 0"
              Text="%(DayProject.Filename): test_input=false; input=$([System.IO.File]::Exists('%(DayProject.InputFile)'))"
-             Importance="Normal" />
+             Importance="High" />
   </Target>
 
   <Target Name="RunTestInput">
     <ItemGroup>
       <TestDayProject Include="@(DayProject)"
-                      Condition="$([System.IO.Directory]::GetFiles('%(DayProject.TestInputDirectory)', 'test_input*.txt').Length) &gt; 0" />
+                      Condition="$([System.IO.Directory]::GetFiles('%(DayProject.TestInputDirectory)', 'test_input*.txt').Length) &gt; 0 and
+                                 ('$(Day)' == '' or '%(DayProject.Filename)' == 'day$(Day)')" />
     </ItemGroup>
-    <Message Text="Running test inputs for all days..."
-             Importance="Normal" />
+    <Message Condition="'$(Day)' == ''"
+             Text="Running test inputs for all days..."
+             Importance="High" />
+    <Message Condition="'$(Day)' != ''"
+             Text="Running test inputs for day $(Day)..."
+             Importance="High" />
     <MSBuild Projects="@(TestDayProject)"
              Targets="RunTestInput"
              Properties="Configuration=$(Configuration)"
@@ -36,10 +42,15 @@
   <Target Name="RunInput">
     <ItemGroup>
       <InputDayProject Include="@(DayProject)"
-                       Condition="$([System.IO.File]::Exists('%(DayProject.InputFile)'))" />
+                       Condition="$([System.IO.File]::Exists('%(DayProject.InputFile)')) and
+                                  ('$(Day)' == '' or '%(DayProject.Filename)' == 'day$(Day)')" />
     </ItemGroup>
-    <Message Text="Running inputs for all days..."
-             Importance="Normal" />
+    <Message Condition="'$(Day)' == ''"
+             Text="Running inputs for all days..."
+             Importance="High" />
+    <Message Condition="'$(Day)' != ''"
+             Text="Running inputs for day $(Day)..."
+             Importance="High" />
     <MSBuild Projects="@(InputDayProject)"
              Targets="RunInput"
              Properties="Configuration=$(Configuration)"
