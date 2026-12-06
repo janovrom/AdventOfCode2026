@@ -1,0 +1,52 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <UsingTask TaskName="day06.GraphvizGraphTask"
+             AssemblyFile="$(TargetPath)"
+             TaskFactory="TaskHostFactory" />
+
+  <ItemGroup>
+    <GraphInputs Include="test_input.txt" Name="test_input" />
+    <GraphInputs Include="input.txt" Name="input" />
+  </ItemGroup>
+
+  <Target Name="Part1" DependsOnTargets="Build">
+    <day06.GraphvizGraphTask
+        InputFile="$(MSBuildProjectDirectory)\%(GraphInputs.Identity)"
+        OutputFile="$(MSBuildProjectDirectory)\%(GraphInputs.Name).part1.dot" />
+  </Target>
+
+  <Target Name="Part2" DependsOnTargets="Build">
+    <day06.GraphvizGraphTask
+        InputFile="$(MSBuildProjectDirectory)\%(GraphInputs.Identity)"
+        OutputFile="$(MSBuildProjectDirectory)\%(GraphInputs.Name).part2.dot"
+        AddPart2Styles="true" />
+  </Target>
+
+  <Target Name="RunTestInput" DependsOnTargets="Build">
+    <day06.GraphvizGraphTask
+        InputFile="$(MSBuildProjectDirectory)\test_input.txt"
+        OutputFile="$(MSBuildProjectDirectory)\test_input.part1.dot" />
+    <day06.GraphvizGraphTask
+        InputFile="$(MSBuildProjectDirectory)\test_input.txt"
+        OutputFile="$(MSBuildProjectDirectory)\test_input.part2.dot"
+        AddPart2Styles="true" />
+  </Target>
+
+  <Target Name="RunInput" DependsOnTargets="Build">
+    <day06.GraphvizGraphTask
+        InputFile="$(MSBuildProjectDirectory)\input.txt"
+        OutputFile="$(MSBuildProjectDirectory)\input.part1.dot" />
+    <day06.GraphvizGraphTask
+        InputFile="$(MSBuildProjectDirectory)\input.txt"
+        OutputFile="$(MSBuildProjectDirectory)\input.part2.dot"
+        AddPart2Styles="true" />
+  </Target>
+
+</Project>

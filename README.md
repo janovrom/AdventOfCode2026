@@ -36,3 +36,7 @@ Straightforward and easy. Just keep the seen values so you don't iterate too muc
 The only issue was building this on Windows: the usual `-nodeReuse:false` didn't work and the msbuild was not able to overwrite the dll and failed. Flag `--disable-build-servers` worked here.
 
 Ok, so the current structure didn't work for me. Having issues with build, having to restart and provide flags is wrong. I've restructured the projects to have one runner project, all solutions are retrospectively class libraries and do not run the targets after build.
+
+## Day 06
+Inspect your input and test input, realize, it's just a graphviz solution. Experiment with fdp, nop, circo, and arrive to neato to plot the image. Solution is then navigating in the image:
+![day06-solution](./day06/graphviz.png)
