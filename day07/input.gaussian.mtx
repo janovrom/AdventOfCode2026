@@ -1,0 +1,4478 @@
+%%MatrixMarket matrix coordinate integer general
+% Augmented matrix [A | b_x | b_y]; the last two columns are right-hand sides, not variables.
+% Midpoints are exact: 2 * midpoint - endpoint_1 - endpoint_2 = 0.
+% Row and column indices are 1-based. Rows correspond to source instructions.
+% column 1: B
+% column 2: BBJTGN
+% column 3: BBWB
+% column 4: BCBKR
+% column 5: BCG
+% column 6: BCPSS
+% column 7: BCVGB
+% column 8: BCWHVR
+% column 9: BD
+% column 10: BDBQM
+% column 11: BDDQRB
+% column 12: BDFBHW
+% column 13: BDFSV
+% column 14: BDPRK
+% column 15: BDTG
+% column 16: BDVTRK
+% column 17: BFDVT
+% column 18: BFGRFG
+% column 19: BFTNC
+% column 20: BGMM
+% column 21: BGPGQH
+% column 22: BGSR
+% column 23: BH
+% column 24: BHM
+% column 25: BJJ
+% column 26: BJV
+% column 27: BKFFMF
+% column 28: BMM
+% column 29: BP
+% column 30: BQC
+% column 31: BQM
+% column 32: BQT
+% column 33: BQV
+% column 34: BRG
+% column 35: BRMMC
+% column 36: BSTSST
+% column 37: BT
+% column 38: BTGN
+% column 39: BTNP
+% column 40: BTT
+% column 41: BV
+% column 42: BVGR
+% column 43: BWF
+% column 44: BWG
+% column 45: BWPHTC
+% column 46: BWQ
+% column 47: BWTN
+% column 48: BWTTS
+% column 49: C
+% column 50: CB
+% column 51: CBDWR
+% column 52: CBH
+% column 53: CBT
+% column 54: CDT
+% column 55: CDTRPR
+% column 56: CFGM
+% column 57: CFHPRM
+% column 58: CFNDC
+% column 59: CG
+% column 60: CGBH
+% column 61: CGDMTP
+% column 62: CGWRW
+% column 63: CHCTD
+% column 64: CHDWQ
+% column 65: CHW
+% column 66: CJ
+% column 67: CJKF
+% column 68: CJMRJH
+% column 69: CJMRK
+% column 70: CJPTCG
+% column 71: CK
+% column 72: CKCQPM
+% column 73: CKHJB
+% column 74: CKKBW
+% column 75: CKNJF
+% column 76: CKVSCP
+% column 77: CMG
+% column 78: CMPQS
+% column 79: CMRGVM
+% column 80: CMV
+% column 81: CN
+% column 82: CNCJT
+% column 83: CNHRDB
+% column 84: CNJW
+% column 85: CNQ
+% column 86: CNWN
+% column 87: CPJ
+% column 88: CQ
+% column 89: CQJ
+% column 90: CQMG
+% column 91: CQPRV
+% column 92: CRCTC
+% column 93: CRD
+% column 94: CRFG
+% column 95: CRPVNJ
+% column 96: CRRQ
+% column 97: CRSHR
+% column 98: CRTK
+% column 99: CS
+% column 100: CSFW
+% column 101: CSG
+% column 102: CSM
+% column 103: CSWC
+% column 104: CTH
+% column 105: CTSMH
+% column 106: CVFVMS
+% column 107: CVJFWH
+% column 108: CVK
+% column 109: CVNTSK
+% column 110: CVT
+% column 111: CWQT
+% column 112: CWT
+% column 113: D
+% column 114: DB
+% column 115: DC
+% column 116: DCGPC
+% column 117: DDBTPV
+% column 118: DDCNH
+% column 119: DDGBG
+% column 120: DDW
+% column 121: DFBWC
+% column 122: DFGP
+% column 123: DFHHVT
+% column 124: DG
+% column 125: DGFP
+% column 126: DGMJ
+% column 127: DH
+% column 128: DHFF
+% column 129: DHHD
+% column 130: DJGVC
+% column 131: DJM
+% column 132: DK
+% column 133: DKDFT
+% column 134: DKJRH
+% column 135: DKVV
+% column 136: DMB
+% column 137: DMFQQB
+% column 138: DNF
+% column 139: DNMK
+% column 140: DNW
+% column 141: DNWSV
+% column 142: DPMC
+% column 143: DPNJBN
+% column 144: DPRBNF
+% column 145: DPWWSN
+% column 146: DQPFPK
+% column 147: DQTDNG
+% column 148: DR
+% column 149: DRPCQ
+% column 150: DS
+% column 151: DSFHHR
+% column 152: DSFMJ
+% column 153: DSPG
+% column 154: DT
+% column 155: DTCNC
+% column 156: DTCS
+% column 157: DTFPH
+% column 158: DTMSFK
+% column 159: DTMV
+% column 160: DTW
+% column 161: DVJQPN
+% column 162: DVKKT
+% column 163: DVS
+% column 164: DVVJJW
+% column 165: DWFC
+% column 166: DWR
+% column 167: DWWPWD
+% column 168: F
+% column 169: FBKCK
+% column 170: FBMDND
+% column 171: FBSMVN
+% column 172: FBWDN
+% column 173: FBWPPS
+% column 174: FCS
+% column 175: FD
+% column 176: FDTBCM
+% column 177: FF
+% column 178: FGKQ
+% column 179: FGVRVG
+% column 180: FH
+% column 181: FHFP
+% column 182: FHGTWK
+% column 183: FHKFW
+% column 184: FHQQDS
+% column 185: FHT
+% column 186: FJBJV
+% column 187: FJDRC
+% column 188: FJNDG
+% column 189: FJQCWK
+% column 190: FJW
+% column 191: FKJ
+% column 192: FKV
+% column 193: FM
+% column 194: FMBHRB
+% column 195: FMGJTB
+% column 196: FMGR
+% column 197: FMTQ
+% column 198: FN
+% column 199: FNNRC
+% column 200: FNSFG
+% column 201: FPK
+% column 202: FQ
+% column 203: FQJS
+% column 204: FQR
+% column 205: FR
+% column 206: FRCNJ
+% column 207: FRVS
+% column 208: FSCWVH
+% column 209: FSDNB
+% column 210: FSMV
+% column 211: FSVN
+% column 212: FT
+% column 213: FTF
+% column 214: FTGPKV
+% column 215: FTJDVR
+% column 216: FV
+% column 217: FVCGC
+% column 218: FVNRRB
+% column 219: FVR
+% column 220: FWJHBR
+% column 221: FWW
+% column 222: G
+% column 223: GBWNTG
+% column 224: GCD
+% column 225: GCHHGQ
+% column 226: GCSW
+% column 227: GDPNR
+% column 228: GDRS
+% column 229: GDVBQ
+% column 230: GF
+% column 231: GGBJC
+% column 232: GGNDVR
+% column 233: GGT
+% column 234: GHCMGV
+% column 235: GHD
+% column 236: GHG
+% column 237: GHPCS
+% column 238: GJ
+% column 239: GK
+% column 240: GMFTJ
+% column 241: GMHQ
+% column 242: GN
+% column 243: GNPP
+% column 244: GPGJ
+% column 245: GPQD
+% column 246: GPSRW
+% column 247: GQD
+% column 248: GQS
+% column 249: GR
+% column 250: GSJRB
+% column 251: GSPBK
+% column 252: GSTP
+% column 253: GSVB
+% column 254: GT
+% column 255: GTD
+% column 256: GTWPH
+% column 257: GWGMWF
+% column 258: GWJTVG
+% column 259: GWWDDV
+% column 260: H
+% column 261: HBKQNW
+% column 262: HC
+% column 263: HCCQVD
+% column 264: HCD
+% column 265: HCHGR
+% column 266: HCPHRW
+% column 267: HCWDKF
+% column 268: HD
+% column 269: HDJV
+% column 270: HFTFBN
+% column 271: HGFNN
+% column 272: HGMBTP
+% column 273: HGSNQ
+% column 274: HGSVB
+% column 275: HGTD
+% column 276: HHFK
+% column 277: HHHVN
+% column 278: HHR
+% column 279: HHW
+% column 280: HJ
+% column 281: HJFPJG
+% column 282: HJTRS
+% column 283: HJVW
+% column 284: HJWWF
+% column 285: HKFVG
+% column 286: HKG
+% column 287: HKHFMF
+% column 288: HKMMC
+% column 289: HKV
+% column 290: HM
+% column 291: HMBWBR
+% column 292: HMDHS
+% column 293: HMFFGF
+% column 294: HMG
+% column 295: HMWK
+% column 296: HNDQM
+% column 297: HNKMWK
+% column 298: HNMS
+% column 299: HNRK
+% column 300: HNVBQG
+% column 301: HP
+% column 302: HPRFGK
+% column 303: HQQTCN
+% column 304: HQST
+% column 305: HR
+% column 306: HRR
+% column 307: HSRRQF
+% column 308: HT
+% column 309: HTDSN
+% column 310: HTN
+% column 311: HTSMR
+% column 312: HTTFF
+% column 313: HTV
+% column 314: HVBNM
+% column 315: HWM
+% column 316: HWN
+% column 317: HWQVCJ
+% column 318: HWVQK
+% column 319: J
+% column 320: JBR
+% column 321: JBSRH
+% column 322: JBSVJ
+% column 323: JC
+% column 324: JCNV
+% column 325: JCR
+% column 326: JD
+% column 327: JDKS
+% column 328: JDQTD
+% column 329: JF
+% column 330: JFFQ
+% column 331: JFTSWF
+% column 332: JFWKHP
+% column 333: JGCV
+% column 334: JHFH
+% column 335: JHP
+% column 336: JHPM
+% column 337: JHS
+% column 338: JHTSGQ
+% column 339: JJHV
+% column 340: JJRR
+% column 341: JMJS
+% column 342: JMRK
+% column 343: JMSHMF
+% column 344: JNFPBQ
+% column 345: JNHSD
+% column 346: JNK
+% column 347: JNVQK
+% column 348: JPSPT
+% column 349: JQ
+% column 350: JQFGFB
+% column 351: JQRB
+% column 352: JS
+% column 353: JSR
+% column 354: JT
+% column 355: JVDF
+% column 356: JVMVGH
+% column 357: JVNNH
+% column 358: JVPSHS
+% column 359: JVQNW
+% column 360: JVWKQC
+% column 361: K
+% column 362: KCB
+% column 363: KCKCR
+% column 364: KCPJJC
+% column 365: KCS
+% column 366: KCTKV
+% column 367: KD
+% column 368: KDFWSS
+% column 369: KDJR
+% column 370: KDRSFJ
+% column 371: KFGCNF
+% column 372: KFH
+% column 373: KFHQ
+% column 374: KFNCP
+% column 375: KG
+% column 376: KGND
+% column 377: KGNM
+% column 378: KGQG
+% column 379: KGQQ
+% column 380: KH
+% column 381: KHPG
+% column 382: KHPGJS
+% column 383: KJ
+% column 384: KJCHVQ
+% column 385: KJDWK
+% column 386: KJJGSG
+% column 387: KJWQSN
+% column 388: KK
+% column 389: KMFT
+% column 390: KNBDJ
+% column 391: KNFC
+% column 392: KNFCPJ
+% column 393: KNG
+% column 394: KNT
+% column 395: KPCV
+% column 396: KPF
+% column 397: KPQ
+% column 398: KPRQB
+% column 399: KPT
+% column 400: KQTW
+% column 401: KR
+% column 402: KSMG
+% column 403: KT
+% column 404: KTG
+% column 405: KTH
+% column 406: KTV
+% column 407: KV
+% column 408: KVGG
+% column 409: KVPCT
+% column 410: KVRMN
+% column 411: KW
+% column 412: KWGTRG
+% column 413: KWHWJ
+% column 414: KWQJPJ
+% column 415: M
+% column 416: MBQTBR
+% column 417: MBR
+% column 418: MCSQR
+% column 419: MDBGM
+% column 420: MDQWCV
+% column 421: MDQWWN
+% column 422: MFJFGN
+% column 423: MFPRD
+% column 424: MGB
+% column 425: MGJRSF
+% column 426: MGRJ
+% column 427: MH
+% column 428: MHKMCR
+% column 429: MHPBJ
+% column 430: MHWTR
+% column 431: MJ
+% column 432: MJG
+% column 433: MJN
+% column 434: MJQQJP
+% column 435: MJRK
+% column 436: MK
+% column 437: MKCS
+% column 438: MKK
+% column 439: MMBC
+% column 440: MMBFHR
+% column 441: MMBRQ
+% column 442: MMJCT
+% column 443: MNBRHM
+% column 444: MNKTF
+% column 445: MP
+% column 446: MPBSDQ
+% column 447: MPQGSF
+% column 448: MQ
+% column 449: MQCTCK
+% column 450: MQFCR
+% column 451: MQK
+% column 452: MQKRWF
+% column 453: MRFQQW
+% column 454: MRPNDT
+% column 455: MS
+% column 456: MSH
+% column 457: MTCP
+% column 458: MTNWJN
+% column 459: MTVHJ
+% column 460: MV
+% column 461: MVCFQR
+% column 462: MVD
+% column 463: MVWG
+% column 464: N
+% column 465: NB
+% column 466: NBBNTN
+% column 467: NBBT
+% column 468: NBDPS
+% column 469: NBQSGJ
+% column 470: NC
+% column 471: NCPV
+% column 472: ND
+% column 473: NFW
+% column 474: NFWWTB
+% column 475: NG
+% column 476: NGC
+% column 477: NGMDHW
+% column 478: NGTFMQ
+% column 479: NGV
+% column 480: NHGP
+% column 481: NHPV
+% column 482: NHVQW
+% column 483: NJ
+% column 484: NJBD
+% column 485: NJVC
+% column 486: NJWDN
+% column 487: NJWMWV
+% column 488: NKQVNV
+% column 489: NMCNPW
+% column 490: NMGWTN
+% column 491: NMHN
+% column 492: NNP
+% column 493: NP
+% column 494: NQDN
+% column 495: NQWVFN
+% column 496: NR
+% column 497: NRRQH
+% column 498: NRS
+% column 499: NRSN
+% column 500: NRW
+% column 501: NSR
+% column 502: NSSB
+% column 503: NT
+% column 504: NTFBPW
+% column 505: NTQPNQ
+% column 506: NTW
+% column 507: NVK
+% column 508: NVN
+% column 509: NVPGTJ
+% column 510: NWCP
+% column 511: NWQP
+% column 512: P
+% column 513: PBKQB
+% column 514: PBNJQ
+% column 515: PBSDV
+% column 516: PCF
+% column 517: PCNGV
+% column 518: PCVT
+% column 519: PDNQ
+% column 520: PDTKCN
+% column 521: PFB
+% column 522: PFFRTT
+% column 523: PFFVWN
+% column 524: PFWKTC
+% column 525: PG
+% column 526: PGBT
+% column 527: PGDDRV
+% column 528: PGJ
+% column 529: PGJWP
+% column 530: PGKNJG
+% column 531: PH
+% column 532: PHTF
+% column 533: PHWJ
+% column 534: PJ
+% column 535: PJBW
+% column 536: PJCJWM
+% column 537: PJCT
+% column 538: PJGV
+% column 539: PJQV
+% column 540: PK
+% column 541: PKFKGF
+% column 542: PKJ
+% column 543: PKPSQ
+% column 544: PKS
+% column 545: PKSJCK
+% column 546: PM
+% column 547: PMMJQ
+% column 548: PMPQ
+% column 549: PMT
+% column 550: PNTGMJ
+% column 551: PPNKB
+% column 552: PPNKPT
+% column 553: PQBS
+% column 554: PQQPP
+% column 555: PQSJB
+% column 556: PRGV
+% column 557: PRQCDD
+% column 558: PSJCC
+% column 559: PSMHHH
+% column 560: PT
+% column 561: PTKD
+% column 562: PTMQNW
+% column 563: PTMS
+% column 564: PTPPJV
+% column 565: PTQNF
+% column 566: PTSJ
+% column 567: PTSM
+% column 568: PVCWS
+% column 569: PVF
+% column 570: PVFG
+% column 571: PVP
+% column 572: PWC
+% column 573: PWCBQQ
+% column 574: PWG
+% column 575: Q
+% column 576: QC
+% column 577: QCDNK
+% column 578: QCMP
+% column 579: QCRH
+% column 580: QDBKRN
+% column 581: QDJK
+% column 582: QDN
+% column 583: QF
+% column 584: QFT
+% column 585: QGQVJ
+% column 586: QGSBPC
+% column 587: QGWSJ
+% column 588: QH
+% column 589: QHNVP
+% column 590: QHVMF
+% column 591: QHWH
+% column 592: QJD
+% column 593: QJFVNF
+% column 594: QJKS
+% column 595: QJN
+% column 596: QJSVD
+% column 597: QJTJP
+% column 598: QJTV
+% column 599: QJV
+% column 600: QK
+% column 601: QKJF
+% column 602: QKQJHK
+% column 603: QKQS
+% column 604: QKRV
+% column 605: QKW
+% column 606: QMDJD
+% column 607: QMHBG
+% column 608: QMJC
+% column 609: QNJVSB
+% column 610: QPDJWW
+% column 611: QPDNC
+% column 612: QPJJ
+% column 613: QQC
+% column 614: QQG
+% column 615: QQJG
+% column 616: QQRK
+% column 617: QQW
+% column 618: QR
+% column 619: QRCF
+% column 620: QRGFCS
+% column 621: QRMTGR
+% column 622: QRRHP
+% column 623: QRWTGB
+% column 624: QSCWP
+% column 625: QTC
+% column 626: QTDHW
+% column 627: QTGSH
+% column 628: QTJMTQ
+% column 629: QTPHJQ
+% column 630: QTWKCM
+% column 631: QVN
+% column 632: QVPWG
+% column 633: QVRBHB
+% column 634: QW
+% column 635: QWBK
+% column 636: QWQ
+% column 637: QWSPRH
+% column 638: QWTNM
+% column 639: R
+% column 640: RBHHW
+% column 641: RC
+% column 642: RCD
+% column 643: RDG
+% column 644: RDH
+% column 645: RDHSH
+% column 646: RDJP
+% column 647: RF
+% column 648: RGG
+% column 649: RGJBR
+% column 650: RGJVP
+% column 651: RGNG
+% column 652: RHHJS
+% column 653: RHKSBM
+% column 654: RHSWGH
+% column 655: RHTMW
+% column 656: RJ
+% column 657: RJB
+% column 658: RJTH
+% column 659: RK
+% column 660: RMKS
+% column 661: RMNM
+% column 662: RMRB
+% column 663: RNDGH
+% column 664: RNPN
+% column 665: RNVRF
+% column 666: RP
+% column 667: RQ
+% column 668: RQCRW
+% column 669: RQH
+% column 670: RQK
+% column 671: RQKKNG
+% column 672: RQQSDT
+% column 673: RQTM
+% column 674: RR
+% column 675: RRCKD
+% column 676: RRK
+% column 677: RRQPGN
+% column 678: RSFQS
+% column 679: RSKDK
+% column 680: RSW
+% column 681: RTDTG
+% column 682: RTNGPP
+% column 683: RTSQP
+% column 684: RVN
+% column 685: RVPPH
+% column 686: RVS
+% column 687: RVTMF
+% column 688: RVVG
+% column 689: RW
+% column 690: RWCH
+% column 691: RWGT
+% column 692: S
+% column 693: SB
+% column 694: SBK
+% column 695: SC
+% column 696: SCHTGS
+% column 697: SCJNH
+% column 698: SCM
+% column 699: SCRMQF
+% column 700: SDJC
+% column 701: SDN
+% column 702: SDP
+% column 703: SDW
+% column 704: SF
+% column 705: SFPRVG
+% column 706: SFWJJT
+% column 707: SHGDWJ
+% column 708: SHMR
+% column 709: SHNPVF
+% column 710: SHOVEL
+% column 711: SHTM
+% column 712: SHWK
+% column 713: SJ
+% column 714: SJKKDP
+% column 715: SJNF
+% column 716: SJPHH
+% column 717: SJQFWS
+% column 718: SK
+% column 719: SKKH
+% column 720: SKMT
+% column 721: SM
+% column 722: SMF
+% column 723: SNRWW
+% column 724: SPD
+% column 725: SPP
+% column 726: SQ
+% column 727: SQJ
+% column 728: SRBFC
+% column 729: SS
+% column 730: SSTDJT
+% column 731: STJC
+% column 732: SV
+% column 733: SVDPG
+% column 734: SVF
+% column 735: SVGV
+% column 736: SVJGSP
+% column 737: SVSCT
+% column 738: SVTV
+% column 739: SVVKCW
+% column 740: SW
+% column 741: SWCJ
+% column 742: SWCRM
+% column 743: SWFB
+% column 744: SWR
+% column 745: T
+% column 746: TBJWSH
+% column 747: TBNW
+% column 748: TBT
+% column 749: TBTDN
+% column 750: TBWC
+% column 751: TCDWH
+% column 752: TCVNS
+% column 753: TDRMW
+% column 754: TDS
+% column 755: TDWB
+% column 756: TFCW
+% column 757: TFFVR
+% column 758: TFMCD
+% column 759: TFPG
+% column 760: TFS
+% column 761: TGC
+% column 762: TGDF
+% column 763: TGDTR
+% column 764: THWTR
+% column 765: TJRNKW
+% column 766: TK
+% column 767: TKPV
+% column 768: TKSG
+% column 769: TMMRW
+% column 770: TMR
+% column 771: TND
+% column 772: TNDHG
+% column 773: TNK
+% column 774: TNMJBJ
+% column 775: TNQT
+% column 776: TNTFF
+% column 777: TNWPS
+% column 778: TQ
+% column 779: TQHP
+% column 780: TQJWSD
+% column 781: TQNSRN
+% column 782: TQPNC
+% column 783: TQPNJ
+% column 784: TQPQRH
+% column 785: TRGP
+% column 786: TS
+% column 787: TSMGP
+% column 788: TSSSHK
+% column 789: TTC
+% column 790: TTDRP
+% column 791: TTM
+% column 792: TTNK
+% column 793: TTQKVB
+% column 794: TTRB
+% column 795: TTTDW
+% column 796: TV
+% column 797: TVFRJ
+% column 798: TVJ
+% column 799: TVT
+% column 800: TVTNRJ
+% column 801: TVVNMW
+% column 802: TWJMD
+% column 803: TWPS
+% column 804: TWSS
+% column 805: TWWMN
+% column 806: V
+% column 807: VBCPTH
+% column 808: VBMSD
+% column 809: VBQ
+% column 810: VBT
+% column 811: VCQRH
+% column 812: VDBMNF
+% column 813: VDFG
+% column 814: VDWS
+% column 815: VFK
+% column 816: VFV
+% column 817: VGMCTH
+% column 818: VGMJSK
+% column 819: VGTSP
+% column 820: VJCFVS
+% column 821: VJCH
+% column 822: VJDGF
+% column 823: VJHPMM
+% column 824: VJKMK
+% column 825: VK
+% column 826: VKQFN
+% column 827: VM
+% column 828: VMB
+% column 829: VMCWBW
+% column 830: VMH
+% column 831: VMVKCS
+% column 832: VNKVNK
+% column 833: VNN
+% column 834: VNTVCR
+% column 835: VPJVGG
+% column 836: VPKKS
+% column 837: VPMP
+% column 838: VQ
+% column 839: VQV
+% column 840: VR
+% column 841: VRGQPB
+% column 842: VS
+% column 843: VSFVR
+% column 844: VSGD
+% column 845: VSJQP
+% column 846: VT
+% column 847: VTMG
+% column 848: VTNPN
+% column 849: VTNV
+% column 850: VTSB
+% column 851: VVV
+% column 852: VWH
+% column 853: VWP
+% column 854: W
+% column 855: WB
+% column 856: WBN
+% column 857: WCPT
+% column 858: WCQ
+% column 859: WD
+% column 860: WDJ
+% column 861: WF
+% column 862: WFHK
+% column 863: WG
+% column 864: WGDG
+% column 865: WGDVMS
+% column 866: WGJHHQ
+% column 867: WHT
+% column 868: WHTPR
+% column 869: WHW
+% column 870: WJGHS
+% column 871: WJJD
+% column 872: WJNQND
+% column 873: WJP
+% column 874: WJR
+% column 875: WJRGC
+% column 876: WK
+% column 877: WKPN
+% column 878: WKQN
+% column 879: WM
+% column 880: WMDJG
+% column 881: WMGFMP
+% column 882: WMH
+% column 883: WMM
+% column 884: WMNG
+% column 885: WN
+% column 886: WNFVR
+% column 887: WNGQKP
+% column 888: WPDB
+% column 889: WPT
+% column 890: WQR
+% column 891: WQW
+% column 892: WRHPQ
+% column 893: WRMV
+% column 894: WRRBG
+% column 895: WRSNC
+% column 896: WS
+% column 897: WSBTR
+% column 898: WSDR
+% column 899: WT
+% column 900: WTG
+% column 901: WTQJ
+% column 902: WVFJRB
+% column 903: WVH
+% column 904: WVRHVD
+% column 905: WW
+% column 906: WWQ
+% column 907: WWS
+% column 908: X
+% column 909: RHS_x
+% column 910: RHS_y
+% row 1: input.txt line 1: QMDJD is between JT and QRRHP
+% row 2: input.txt line 2: STJC is +120,+338 from C
+% row 3: input.txt line 3: NJ is between MPQGSF and PH
+% row 4: input.txt line 4: WJRGC is between KNFC and SVDPG
+% row 5: input.txt line 5: KMFT is +128,-189 from HR
+% row 6: input.txt line 6: VMH is between PJCJWM and WDJ
+% row 7: input.txt line 7: GWWDDV is between FRCNJ and SSTDJT
+% row 8: input.txt line 8: MPBSDQ is +14,-141 from GCHHGQ
+% row 9: input.txt line 9: NNP is -353,-7 from FSVN
+% row 10: input.txt line 10: PQBS is between QJFVNF and MQ
+% row 11: input.txt line 11: KTG is -225,-268 from NRRQH
+% row 12: input.txt line 12: WQR is between THWTR and KPT
+% row 13: input.txt line 13: QKJF is at 9619,18820
+% row 14: input.txt line 14: FV is between HQST and CNCJT
+% row 15: input.txt line 15: JVQNW is +241,-24 from TGC
+% row 16: input.txt line 16: PTMS is at 17999,14586
+% row 17: input.txt line 17: CKKBW is between WQR and F
+% row 18: input.txt line 18: CMV is at 17219,13363
+% row 19: input.txt line 19: TTQKVB is between PWCBQQ and WPDB
+% row 20: input.txt line 20: MP is between BRMMC and CRRQ
+% row 21: input.txt line 21: WHTPR is between PFWKTC and BBWB
+% row 22: input.txt line 22: VTMG is between NSSB and RSW
+% row 23: input.txt line 23: MJG is at 17292,14335
+% row 24: input.txt line 24: FNSFG is between RDH and TFS
+% row 25: input.txt line 25: BCG is at 9112,20339
+% row 26: input.txt line 26: WKPN is at 18359,14378
+% row 27: input.txt line 27: JHP is +158,+60 from CGWRW
+% row 28: input.txt line 28: B is at 18015,13910
+% row 29: input.txt line 29: DHHD is -103,-136 from TBWC
+% row 30: input.txt line 30: QRCF is between VBQ and CWQT
+% row 31: input.txt line 31: FHGTWK is at 10265,19686
+% row 32: input.txt line 32: SVJGSP is +213,-28 from TQPQRH
+% row 33: input.txt line 33: MS is between RQK and FBMDND
+% row 34: input.txt line 34: DHHD is +8,+51 from PFB
+% row 35: input.txt line 35: SBK is +162,+63 from TSMGP
+% row 36: input.txt line 36: KW is between QTDHW and FF
+% row 37: input.txt line 37: RJB is -70,+5 from HCHGR
+% row 38: input.txt line 38: TWPS is between JHP and JFFQ
+% row 39: input.txt line 39: JMSHMF is at 11042,19664
+% row 40: input.txt line 40: JT is -52,+187 from SVVKCW
+% row 41: input.txt line 41: MHPBJ is between GDRS and QF
+% row 42: input.txt line 42: WHT is +52,-187 from QRRHP
+% row 43: input.txt line 43: HGFNN is -169,-261 from FJNDG
+% row 44: input.txt line 44: TJRNKW is +50,+70 from CKNJF
+% row 45: input.txt line 45: DJM is between DVKKT and KR
+% row 46: input.txt line 46: BRMMC is between KNFC and SVDPG
+% row 47: input.txt line 47: KWGTRG is at 18065,13491
+% row 48: input.txt line 48: WMM is -234,-119 from KCB
+% row 49: input.txt line 49: HC is between CVK and VDWS
+% row 50: input.txt line 50: CJMRK is +203,+49 from QDJK
+% row 51: input.txt line 51: JVWKQC is between JQRB and VCQRH
+% row 52: input.txt line 52: MNBRHM is between VTNV and MH
+% row 53: input.txt line 53: VTNPN is +42,-8 from WJP
+% row 54: input.txt line 54: WM is between DVJQPN and VPMP
+% row 55: input.txt line 55: FN is between SKMT and VSJQP
+% row 56: input.txt line 56: QQW is between FVCGC and WJJD
+% row 57: input.txt line 57: KPCV is -73,-194 from JNVQK
+% row 58: input.txt line 58: NBBNTN is between NJWMWV and TQHP
+% row 59: input.txt line 59: BCBKR is -224,+227 from RVVG
+% row 60: input.txt line 60: DTFPH is between QR and FCS
+% row 61: input.txt line 61: SHGDWJ is -54,-108 from PMMJQ
+% row 62: input.txt line 62: BQT is between SW and VJCH
+% row 63: input.txt line 63: HHFK is between HGTD and HDJV
+% row 64: input.txt line 64: TNK is between VWP and WFHK
+% row 65: input.txt line 65: GMHQ is +201,-189 from TTM
+% row 66: input.txt line 66: NG is between HWVQK and DNMK
+% row 67: input.txt line 67: KVPCT is between RP and CQPRV
+% row 68: input.txt line 68: MRFQQW is +220,-55 from RVS
+% row 69: input.txt line 69: MMBFHR is +154,+129 from QKRV
+% row 70: input.txt line 70: VTNPN is at 11155,20399
+% row 71: input.txt line 71: CJMRK is at 9428,18750
+% row 72: input.txt line 72: TQPQRH is between NG and CS
+% row 73: input.txt line 73: FTJDVR is -260,+118 from WKPN
+% row 74: input.txt line 74: CKCQPM is -158,-159 from TFCW
+% row 75: input.txt line 75: RHSWGH is between NP and PKPSQ
+% row 76: input.txt line 76: HRR is between NHVQW and TCVNS
+% row 77: input.txt line 77: BSTSST is between NB and PGJWP
+% row 78: input.txt line 78: HNMS is at 17553,13286
+% row 79: input.txt line 79: TGDF is +73,+194 from MBQTBR
+% row 80: input.txt line 80: JFTSWF is between GDRS and DC
+% row 81: input.txt line 81: VJKMK is between PVFG and QGQVJ
+% row 82: input.txt line 82: HWVQK is -44,-252 from VBCPTH
+% row 83: input.txt line 83: FD is between MTNWJN and QQW
+% row 84: input.txt line 84: GGT is between WS and KNFCPJ
+% row 85: input.txt line 85: TVFRJ is -252,+5 from NVPGTJ
+% row 86: input.txt line 86: WMNG is between HNKMWK and HWN
+% row 87: input.txt line 87: BWG is -53,-101 from PTMS
+% row 88: input.txt line 88: R is at 17459,13247
+% row 89: input.txt line 89: CGWRW is -132,+183 from GQD
+% row 90: input.txt line 90: PVCWS is -151,+179 from WHW
+% row 91: input.txt line 91: CRSHR is at 10717,21052
+% row 92: input.txt line 92: PWC is between VJHPMM and SVSCT
+% row 93: input.txt line 93: SKKH is -88,+42 from CHCTD
+% row 94: input.txt line 94: VFK is between QWQ and TBTDN
+% row 95: input.txt line 95: KCS is -82,-27 from FBSMVN
+% row 96: input.txt line 96: TQ is at 10094,20090
+% row 97: input.txt line 97: SHMR is -321,+18 from PBKQB
+% row 98: input.txt line 98: DNMK is at 10716,19580
+% row 99: input.txt line 99: CVFVMS is at 17417,13871
+% row 100: input.txt line 100: HMG is at 9738,20579
+% row 101: input.txt line 101: CBH is between JVQNW and RHHJS
+% row 102: input.txt line 102: CGDMTP is -215,+141 from KR
+% row 103: input.txt line 103: RC is between VJCFVS and HNRK
+% row 104: input.txt line 104: VPKKS is -78,-261 from MVD
+% row 105: input.txt line 105: RJTH is between QRGFCS and HTSMR
+% row 106: input.txt line 106: SJKKDP is between WVH and FRVS
+% row 107: input.txt line 107: CVJFWH is between CDTRPR and WJR
+% row 108: input.txt line 108: CVNTSK is +260,-211 from VNTVCR
+% row 109: input.txt line 109: PTQNF is between CGBH and FJQCWK
+% row 110: input.txt line 110: WMNG is between CJMRJH and DB
+% row 111: input.txt line 111: NJBD is between DG and DTCNC
+% row 112: input.txt line 112: FQJS is between KDJR and TNMJBJ
+% row 113: input.txt line 113: KHPGJS is between TND and QDN
+% row 114: input.txt line 114: HWQVCJ is at 11001,20392
+% row 115: input.txt line 115: MDQWCV is +171,-62 from QH
+% row 116: input.txt line 116: H is between CWQT and VBQ
+% row 117: input.txt line 117: BBJTGN is between BGMM and FBWDN
+% row 118: input.txt line 118: WGDG is -260,+211 from BP
+% row 119: input.txt line 119: RR is -436,-287 from CHDWQ
+% row 120: input.txt line 120: PPNKPT is at 10946,19987
+% row 121: input.txt line 121: SJKKDP is at 9615,19777
+% row 122: input.txt line 122: QC is between RDJP and QJD
+% row 123: input.txt line 123: NRSN is +103,-68 from GBWNTG
+% row 124: input.txt line 124: RQKKNG is -19,-64 from TBT
+% row 125: input.txt line 125: RQK is -393,-155 from WPT
+% row 126: input.txt line 126: WTQJ is +87,-77 from KGNM
+% row 127: input.txt line 127: TQJWSD is between BJJ and CRTK
+% row 128: input.txt line 128: TNWPS is +145,+69 from WCQ
+% row 129: input.txt line 129: CJPTCG is between NMCNPW and BDDQRB
+% row 130: input.txt line 130: PMPQ is -288,-76 from G
+% row 131: input.txt line 131: GHPCS is -55,-335 from VM
+% row 132: input.txt line 132: WWQ is between MJN and CNQ
+% row 133: input.txt line 133: JVMVGH is at 9743,19769
+% row 134: input.txt line 134: SHOVEL is between GSJRB and Q
+% row 135: input.txt line 135: HTTFF is -261,-143 from SDJC
+% row 136: input.txt line 136: QW is -69,-100 from DPRBNF
+% row 137: input.txt line 137: RHSWGH is +4,-88 from KJCHVQ
+% row 138: input.txt line 138: MKK is between KFNCP and HBKQNW
+% row 139: input.txt line 139: GTWPH is +171,+64 from DDCNH
+% row 140: input.txt line 140: KK is between HJTRS and TFMCD
+% row 141: input.txt line 141: KPF is between PDTKCN and BWTTS
+% row 142: input.txt line 142: SWFB is -26,+52 from DVJQPN
+% row 143: input.txt line 143: KDJR is between QJTJP and KD
+% row 144: input.txt line 144: JVDF is +132,-116 from JNK
+% row 145: input.txt line 145: WRRBG is +118,-163 from PFFRTT
+% row 146: input.txt line 146: BDTG is at 10933,20250
+% row 147: input.txt line 147: TCDWH is between CVFVMS and PTQNF
+% row 148: input.txt line 148: PBNJQ is between GDVBQ and TKPV
+% row 149: input.txt line 149: BQC is between HGSVB and SF
+% row 150: input.txt line 150: HDJV is -72,-181 from PFWKTC
+% row 151: input.txt line 151: HFTFBN is between WQW and VQV
+% row 152: input.txt line 152: JMRK is between JNFPBQ and DDBTPV
+% row 153: input.txt line 153: DPWWSN is between SHWK and KFGCNF
+% row 154: input.txt line 154: PWG is -30,+224 from MBR
+% row 155: input.txt line 155: TSSSHK is -14,-307 from JJRR
+% row 156: input.txt line 156: VTSB is -63,-127 from PPNKPT
+% row 157: input.txt line 157: QJSVD is +205,-122 from NQWVFN
+% row 158: input.txt line 158: NJBD is -80,-130 from RWCH
+% row 159: input.txt line 159: MK is between SPP and PKFKGF
+% row 160: input.txt line 160: NRS is -55,-104 from FGVRVG
+% row 161: input.txt line 161: GSTP is -246,+13 from KTH
+% row 162: input.txt line 162: TVTNRJ is between DDGBG and VMCWBW
+% row 163: input.txt line 163: PGJ is at 10677,19709
+% row 164: input.txt line 164: WT is -287,+136 from VDBMNF
+% row 165: input.txt line 165: CBDWR is -38,+204 from QDN
+% row 166: input.txt line 166: KPT is at 17732,14503
+% row 167: input.txt line 167: GPQD is between MQKRWF and HTV
+% row 168: input.txt line 168: GT is +155,-39 from VR
+% row 169: input.txt line 169: MVD is between TGC and PDNQ
+% row 170: input.txt line 170: PJCT is between MMBRQ and QWBK
+% row 171: input.txt line 171: VKQFN is at 9281,19910
+% row 172: input.txt line 172: ND is between NGV and SFWJJT
+% row 173: input.txt line 173: VMVKCS is -50,-145 from SRBFC
+% row 174: input.txt line 174: FJDRC is +110,-121 from VNN
+% row 175: input.txt line 175: HSRRQF is -51,-48 from KQTW
+% row 176: input.txt line 176: KNG is between WVRHVD and RSFQS
+% row 177: input.txt line 177: TWWMN is between PVCWS and VSFVR
+% row 178: input.txt line 178: VPJVGG is at 9485,20380
+% row 179: input.txt line 179: WTG is between HGSNQ and K
+% row 180: input.txt line 180: WW is -93,-106 from VKQFN
+% row 181: input.txt line 181: PJGV is -19,-475 from QCRH
+% row 182: input.txt line 182: RJ is -185,+133 from P
+% row 183: input.txt line 183: RDG is between JFFQ and DDCNH
+% row 184: input.txt line 184: TRGP is between CSG and PBNJQ
+% row 185: input.txt line 185: TMR is between MSH and PNTGMJ
+% row 186: input.txt line 186: BQV is -16,+234 from DKDFT
+% row 187: input.txt line 187: PGKNJG is at 9921,19989
+% row 188: input.txt line 188: RCD is -50,+327 from DWWPWD
+% row 189: input.txt line 189: RVS is between DTMSFK and MMJCT
+% row 190: input.txt line 190: CTH is at 9362,19247
+% row 191: input.txt line 191: GGNDVR is -112,-42 from GF
+% row 192: input.txt line 192: VQ is at 11085,19894
+% row 193: input.txt line 193: HD is between RTDTG and QRCF
+% row 194: input.txt line 194: WVRHVD is +171,+64 from DDCNH
+% row 195: input.txt line 195: CKHJB is at 11093,20938
+% row 196: input.txt line 196: PVCWS is -151,+179 from VQ
+% row 197: input.txt line 197: DVKKT is +215,-141 from QRMTGR
+% row 198: input.txt line 198: NGV is +165,+7 from DRPCQ
+% row 199: input.txt line 199: KTH is at 17444,13283
+% row 200: input.txt line 200: KPF is between VPJVGG and BWTTS
+% row 201: input.txt line 201: KJ is between JDQTD and BKFFMF
+% row 202: input.txt line 202: QPJJ is -291,-178 from BQM
+% row 203: input.txt line 203: QJTJP is between TV and HHHVN
+% row 204: input.txt line 204: KJJGSG is +64,+16 from NBBT
+% row 205: input.txt line 205: VNKVNK is between QVRBHB and RNPN
+% row 206: input.txt line 206: NKQVNV is between RCD and BWPHTC
+% row 207: input.txt line 207: RQQSDT is between RBHHW and MNKTF
+% row 208: input.txt line 208: JF is between VTNV and MH
+% row 209: input.txt line 209: MQCTCK is between FBKCK and CFHPRM
+% row 210: input.txt line 210: RNDGH is -63,+173 from FN
+% row 211: input.txt line 211: GDVBQ is +164,+289 from JS
+% row 212: input.txt line 212: VGTSP is between STJC and NJ
+% row 213: input.txt line 213: WHTPR is between PWCBQQ and DKJRH
+% row 214: input.txt line 214: TTNK is +127,-17 from JC
+% row 215: input.txt line 215: TNDHG is +158,+9 from NFWWTB
+% row 216: input.txt line 216: CSG is between HHHVN and WGJHHQ
+% row 217: input.txt line 217: KT is +200,+185 from HJFPJG
+% row 218: input.txt line 218: RW is +75,-339 from WGDVMS
+% row 219: input.txt line 219: JHPM is between PT and HWM
+% row 220: input.txt line 220: THWTR is between WJNQND and GPSRW
+% row 221: input.txt line 221: TVFRJ is between VGMJSK and JBSVJ
+% row 222: input.txt line 222: BDDQRB is +79,+78 from SVTV
+% row 223: input.txt line 223: NHPV is -53,-251 from PSJCC
+% row 224: input.txt line 224: RMKS is at 10577,19828
+% row 225: input.txt line 225: VBT is -259,-3 from MTCP
+% row 226: input.txt line 226: QDJK is -197,-113 from TTDRP
+% row 227: input.txt line 227: MRPNDT is between BQT and HMFFGF
+% row 228: input.txt line 228: GJ is -91,+395 from FDTBCM
+% row 229: input.txt line 229: GSJRB is between CJ and PQSJB
+% row 230: input.txt line 230: TMMRW is between MJRK and QDBKRN
+% row 231: input.txt line 231: NTW is between KFHQ and RRK
+% row 232: input.txt line 232: KSMG is between PHWJ and SV
+% row 233: input.txt line 233: JBSRH is between NVN and BDBQM
+% row 234: input.txt line 234: KCB is between FSMV and KCTKV
+% row 235: input.txt line 235: CQMG is between SJNF and PCF
+% row 236: input.txt line 236: CSM is -72,-303 from WCQ
+% row 237: input.txt line 237: KG is -19,-475 from QCRH
+% row 238: input.txt line 238: SK is +158,+159 from TNTFF
+% row 239: input.txt line 239: JFTSWF is between DC and MNBRHM
+% row 240: input.txt line 240: TVJ is between SS and QJTV
+% row 241: input.txt line 241: DNWSV is at 8509,19023
+% row 242: input.txt line 242: BV is between VS and VGTSP
+% row 243: input.txt line 243: PMT is between WG and HPRFGK
+% row 244: input.txt line 244: FR is between T and HNMS
+% row 245: input.txt line 245: KD is -252,+5 from NVPGTJ
+% row 246: input.txt line 246: JHPM is +148,+35 from QWSPRH
+% row 247: input.txt line 247: BJV is +124,-280 from SFWJJT
+% row 248: input.txt line 248: BFTNC is +39,-28 from WB
+% row 249: input.txt line 249: GGBJC is -311,+283 from TFPG
+% row 250: input.txt line 250: NCPV is +165,+268 from DVS
+% row 251: input.txt line 251: NJVC is at 8674,18776
+% row 252: input.txt line 252: GK is -129,-28 from KHPGJS
+% row 253: input.txt line 253: NNP is between SM and RK
+% row 254: input.txt line 254: FM is between QVPWG and VDFG
+% row 255: input.txt line 255: DWFC is +356,-153 from PWC
+% row 256: input.txt line 256: FKJ is -256,-192 from VMVKCS
+% row 257: input.txt line 257: WHW is between RGJBR and VDBMNF
+% row 258: input.txt line 258: FMBHRB is between HT and QQC
+% row 259: input.txt line 259: HJVW is +173,-243 from SHMR
+% row 260: input.txt line 260: KGNM is between NBQSGJ and WB
+% row 261: input.txt line 261: SWR is at 16448,13141
+% row 262: input.txt line 262: NHPV is -53,-251 from RRQPGN
+% row 263: input.txt line 263: PMPQ is between GGBJC and PJCT
+% row 264: input.txt line 264: FQJS is between HKG and TNMJBJ
+% row 265: input.txt line 265: DT is between QQJG and WMGFMP
+% row 266: input.txt line 266: QJKS is +45,+114 from SCHTGS
+% row 267: input.txt line 267: NMHN is between RRCKD and CVT
+% row 268: input.txt line 268: QJTJP is between CNWN and BTGN
+% row 269: input.txt line 269: WSDR is between PVFG and CBH
+% row 270: input.txt line 270: KWHWJ is +59,+71 from RSW
+% row 271: input.txt line 271: CB is between JGCV and NRRQH
+% row 272: input.txt line 272: RDJP is at 17066,13199
+% row 273: input.txt line 273: SNRWW is between B and WNFVR
+% row 274: input.txt line 274: GMFTJ is between FR and WN
+% row 275: input.txt line 275: BVGR is +127,+187 from DKVV
+% row 276: input.txt line 276: BCWHVR is +4,-248 from TQHP
+% row 277: input.txt line 277: KJJGSG is +64,+16 from PQQPP
+% row 278: input.txt line 278: RRQPGN is +82,-37 from JJRR
+% row 279: input.txt line 279: GTD is -69,-214 from CBT
+% row 280: input.txt line 280: KJCHVQ is +271,-17 from TFMCD
+% row 281: input.txt line 281: MV is -50,-145 from SRBFC
+% row 282: input.txt line 282: TTRB is between TK and GQD
+% row 283: input.txt line 283: VPKKS is at 9653,20589
+% row 284: input.txt line 284: C is -48,-187 from WMH
+% row 285: input.txt line 285: RHTMW is at 17609,13887
+% row 286: input.txt line 286: WSBTR is +24,-248 from GHG
+% row 287: input.txt line 287: GWGMWF is -82,+152 from SJPHH
+% row 288: input.txt line 288: VJCFVS is +154,+68 from NJWDN
+% row 289: input.txt line 289: PJCJWM is at 9668,19415
+% row 290: input.txt line 290: KVGG is at 17765,14318
+% row 291: input.txt line 291: GSPBK is -130,+33 from FBWDN
+% row 292: input.txt line 292: GF is at 16584,13309
+% row 293: input.txt line 293: MQCTCK is +35,-9 from NRS
+% row 294: input.txt line 294: KGQG is at 16860,13245
+% row 295: input.txt line 295: M is between CJKF and MDQWCV
+% row 296: input.txt line 296: QHVMF is -43,+99 from DNF
+% row 297: input.txt line 297: JSR is between PKS and QHWH
+% row 298: input.txt line 298: HKMMC is +30,-224 from GDPNR
+% row 299: input.txt line 299: DS is -120,-115 from HNVBQG
+% row 300: input.txt line 300: PTMQNW is -206,-142 from HMWK
+% row 301: input.txt line 301: BH is +299,-8 from JMRK
+% row 302: input.txt line 302: QMHBG is between BDPRK and FJNDG
+% row 303: input.txt line 303: DSFHHR is between HSRRQF and KDFWSS
+% row 304: input.txt line 304: NJWMWV is -4,+248 from BRG
+% row 305: input.txt line 305: NGV is -124,+280 from RVTMF
+% row 306: input.txt line 306: CQPRV is at 10579,19412
+% row 307: input.txt line 307: BWTN is -30,+305 from WGJHHQ
+% row 308: input.txt line 308: SHGDWJ is -54,-108 from DVS
+% row 309: input.txt line 309: GCHHGQ is at 8847,18369
+% row 310: input.txt line 310: FMGJTB is between RMRB and CRCTC
+% row 311: input.txt line 311: MVCFQR is +406,+412 from RMKS
+% row 312: input.txt line 312: NTFBPW is at 17630,14038
+% row 313: input.txt line 313: RHHJS is between NB and MHKMCR
+% row 314: input.txt line 314: NHVQW is -314,+278 from JBR
+% row 315: input.txt line 315: DDW is between GWJTVG and PTPPJV
+% row 316: input.txt line 316: WMH is at 16919,12597
+% row 317: input.txt line 317: BD is between PSMHHH and KGND
+% row 318: input.txt line 318: QR is -153,-117 from CVT
+% row 319: input.txt line 319: FT is at 17461,13396
+% row 320: input.txt line 320: JFWKHP is +7,+30 from PJBW
+% row 321: input.txt line 321: WKQN is +202,-159 from QTWKCM
+% row 322: input.txt line 322: MQFCR is between WBN and WW
+% row 323: input.txt line 323: HVBNM is +220,+50 from QWBK
+% row 324: input.txt line 324: FBWDN is between RQCRW and RMKS
+% row 325: input.txt line 325: JBSVJ is between HQQTCN and WKQN
+% row 326: input.txt line 326: MHWTR is between BDFSV and GSPBK
+% row 327: input.txt line 327: CQMG is between SJNF and SDN
+% row 328: input.txt line 328: TTRB is between TK and JQFGFB
+% row 329: input.txt line 329: MP is between DGFP and QCDNK
+% row 330: input.txt line 330: KFHQ is between PM and QHNVP
+% row 331: input.txt line 331: HD is between TKSG and RTDTG
+% row 332: input.txt line 332: TJRNKW is +50,+70 from QKRV
+% row 333: input.txt line 333: N is -77,-100 from CRPVNJ
+% row 334: input.txt line 334: KGQQ is at 10567,20751
+% row 335: input.txt line 335: TQPNJ is at 9539,20645
+% row 336: input.txt line 336: MFJFGN is +32,+148 from KDRSFJ
+% row 337: input.txt line 337: TNQT is between DT and CNHRDB
+% row 338: input.txt line 338: PKPSQ is between PKJ and CBDWR
+% row 339: input.txt line 339: HRR is +113,+63 from MDBGM
+% row 340: input.txt line 340: QJD is at 17018,12757
+% row 341: input.txt line 341: SVF is at 9714,19563
+% row 342: input.txt line 342: VSGD is between D and BWG
+% row 343: input.txt line 343: MMBFHR is +154,+129 from FHT
+% row 344: input.txt line 344: QCMP is -263,+33 from BMM
+% row 345: input.txt line 345: CRSHR is -9,+78 from CJPTCG
+% row 346: input.txt line 346: SDJC is -84,-41 from FQR
+% row 347: input.txt line 347: BDVTRK is between JQRB and VCQRH
+% row 348: input.txt line 348: NHGP is between M and FSCWVH
+% row 349: input.txt line 349: JVPSHS is +132,-60 from TMR
+% row 350: input.txt line 350: CVJFWH is -105,+6 from FVNRRB
+% row 351: input.txt line 351: TQPNJ is +138,-142 from HJTRS
+% row 352: input.txt line 352: GNPP is between KJ and TVJ
+% row 353: input.txt line 353: SSTDJT is between DHFF and BGPGQH
+% row 354: input.txt line 354: NQWVFN is +124,+23 from RDH
+% row 355: input.txt line 355: DK is between GCD and KCKCR
+% row 356: input.txt line 356: BWF is between FTJDVR and V
+% row 357: input.txt line 357: WGDG is +18,-43 from QJV
+% row 358: input.txt line 358: BT is at 17029,13782
+% row 359: input.txt line 359: RTNGPP is +87,+58 from DK
+% row 360: input.txt line 360: PFFVWN is at 10163,20069
+% row 361: input.txt line 361: SKKH is between FBWPPS and WWQ
+% row 362: input.txt line 362: DTMV is between FF and QTDHW
+% row 363: input.txt line 363: FBSMVN is between KDRSFJ and HHW
+% row 364: input.txt line 364: MDQWWN is -149,+357 from KVRMN
+% row 365: input.txt line 365: VGMJSK is between GDPNR and PWG
+% row 366: input.txt line 366: SVSCT is between SWR and GGNDVR
+% row 367: input.txt line 367: FNNRC is between CKCQPM and TNTFF
+% row 368: input.txt line 368: CFGM is +18,+193 from MRPNDT
+% row 369: input.txt line 369: QKQS is +50,-327 from BWPHTC
+% row 370: input.txt line 370: PFFRTT is +123,+214 from HHR
+% row 371: input.txt line 371: WJNQND is at 17744,13966
+% row 372: input.txt line 372: QQRK is between VDFG and QVPWG
+% row 373: input.txt line 373: MMBC is between RGJBR and VDBMNF
+% row 374: input.txt line 374: DTMSFK is -214,-80 from KGND
+% row 375: input.txt line 375: FQR is at 18299,14460
+% row 376: input.txt line 376: VK is at 11084,19977
+% row 377: input.txt line 377: JD is between MJRK and PRGV
+% row 378: input.txt line 378: CQJ is between NGC and PGJ
+% row 379: input.txt line 379: RJTH is between HMBWBR and QRGFCS
+% row 380: input.txt line 380: RGJVP is between VWP and WFHK
+% row 381: input.txt line 381: FWJHBR is +140,+71 from HGMBTP
+% row 382: input.txt line 382: MHWTR is between GHPCS and BCVGB
+% row 383: input.txt line 383: JJHV is between WTG and DWFC
+% row 384: input.txt line 384: HP is -76,+170 from FJBJV
+% row 385: input.txt line 385: FTGPKV is -169,+92 from NQDN
+% row 386: input.txt line 386: FJW is between WPT and RDH
+% row 387: input.txt line 387: HCD is between JVPSHS and KHPG
+% row 388: input.txt line 388: FSMV is -25,+186 from SDP
+% row 389: input.txt line 389: WF is between BDBQM and RWGT
+% row 390: input.txt line 390: MGRJ is between BFGRFG and QHVMF
+% row 391: input.txt line 391: WN is at 17230,14020
+% row 392: input.txt line 392: BDVTRK is between PPNKB and MVWG
+% row 393: input.txt line 393: VNKVNK is between KNT and DH
+% row 394: input.txt line 394: N is -213,-30 from DPNJBN
+% row 395: input.txt line 395: BGSR is between TQNSRN and GN
+% row 396: input.txt line 396: TBT is between CRTK and BJJ
+% row 397: input.txt line 397: NTW is between HKHFMF and GSVB
+% row 398: input.txt line 398: RP is between CK and KJWQSN
+% row 399: input.txt line 399: FRCNJ is at 11076,19810
+% row 400: input.txt line 400: NBBNTN is between CNQ and WG
+% row 401: input.txt line 401: FDTBCM is between GQS and MGB
+% row 402: input.txt line 402: HR is -281,-39 from JFWKHP
+% row 403: input.txt line 403: PQQPP is -100,+395 from QPDJWW
+% row 404: input.txt line 404: SQJ is between CMRGVM and WRSNC
+% row 405: input.txt line 405: BWQ is at 17703,13413
+% row 406: input.txt line 406: FTF is between PCF and HCCQVD
+% row 407: input.txt line 407: QQG is between WVFJRB and JNK
+% row 408: input.txt line 408: PKS is +285,+101 from VSFVR
+% row 409: input.txt line 409: QQRK is +153,-173 from QTGSH
+% row 410: input.txt line 410: WCPT is +24,+199 from JHS
+% row 411: input.txt line 411: JSR is between PQBS and HKFVG
+% row 412: input.txt line 412: JCNV is between MDQWWN and WMDJG
+% row 413: input.txt line 413: KCS is -82,-27 from FHKFW
+% row 414: input.txt line 414: BTT is between SBK and KT
+% row 415: input.txt line 415: CRRQ is between BHM and PCNGV
+% row 416: input.txt line 416: NRSN is between PPNKB and MVWG
+% row 417: input.txt line 417: PSMHHH is +214,+80 from MMJCT
+% row 418: input.txt line 418: QMJC is between QCMP and SB
+% row 419: input.txt line 419: GCSW is -77,-80 from RQ
+% row 420: input.txt line 420: TFFVR is between KNBDJ and TVT
+% row 421: input.txt line 421: DPNJBN is +113,+63 from MDBGM
+% row 422: input.txt line 422: PCVT is +142,+388 from MQFCR
+% row 423: input.txt line 423: TND is +38,-204 from PKJ
+% row 424: input.txt line 424: PRQCDD is -132,-67 from GPQD
+% row 425: input.txt line 425: DKJRH is -321,+18 from PBKQB
+% row 426: input.txt line 426: FHGTWK is +65,-146 from NGTFMQ
+% row 427: input.txt line 427: NCPV is +165,+268 from NJVC
+% row 428: input.txt line 428: KHPG is -248,-153 from JCR
+% row 429: input.txt line 429: FWJHBR is +140,+71 from NP
+% row 430: input.txt line 430: JMSHMF is -44,-252 from VBCPTH
+% row 431: input.txt line 431: PPNKPT is between QKW and VVV
+% row 432: input.txt line 432: DGMJ is between FHFP and QWTNM
+% row 433: input.txt line 433: J is -206,-119 from BWF
+% row 434: input.txt line 434: WMGFMP is +135,+292 from TQPNC
+% row 435: input.txt line 435: QKQJHK is -24,-82 from KNG
+% row 436: input.txt line 436: SWCRM is +146,+129 from FKV
+% row 437: input.txt line 437: PJ is between CKNJF and TRGP
+% row 438: input.txt line 438: HJWWF is +243,-285 from PTSJ
+% row 439: input.txt line 439: MKCS is +64,-140 from WRMV
+% row 440: input.txt line 440: SV is -109,-319 from QCDNK
+% row 441: input.txt line 441: WNFVR is between KVGG and WNGQKP
+% row 442: input.txt line 442: SHNPVF is +13,+63 from QQC
+% row 443: input.txt line 443: DS is -134,+55 from HCPHRW
+% row 444: input.txt line 444: PNTGMJ is -75,-111 from VR
+% row 445: input.txt line 445: KFH is at 17451,12984
+% row 446: input.txt line 446: DSFMJ is +131,+90 from HC
+% row 447: input.txt line 447: NGMDHW is between JVNNH and WRMV
+% row 448: input.txt line 448: KJ is between GHD and ND
+% row 449: input.txt line 449: HKFVG is at 10777,19874
+% row 450: input.txt line 450: QJN is -80,-130 from RWCH
+% row 451: input.txt line 451: DVVJJW is between PVP and NBDPS
+% row 452: input.txt line 452: RSW is +131,-148 from QK
+% row 453: input.txt line 453: NMHN is between RRCKD and PKSJCK
+% row 454: input.txt line 454: VJDGF is between GSTP and BTT
+% row 455: input.txt line 455: BTNP is -144,+148 from VMB
+% row 456: input.txt line 456: MMBRQ is -220,-50 from NSR
+% row 457: input.txt line 457: CSWC is +43,-99 from BFGRFG
+% row 458: input.txt line 458: PVFG is -99,+299 from RNPN
+% row 459: input.txt line 459: W is between SWCRM and JJHV
+% row 460: input.txt line 460: PJGV is between NVK and BKFFMF
+% row 461: input.txt line 461: QHNVP is -249,+137 from CRCTC
+% row 462: input.txt line 462: PMT is between HPRFGK and DNWSV
+% row 463: input.txt line 463: X is between RWGT and DTMV
+% row 464: input.txt line 464: PTKD is -219,+131 from QF
+% row 465: input.txt line 465: CB is between RHKSBM and BQM
+% row 466: input.txt line 466: VGMCTH is between HVBNM and NSR
+% row 467: input.txt line 467: WB is +186,+187 from WQW
+% row 468: input.txt line 468: SQ is between DFBWC and SC
+% row 469: input.txt line 469: VT is -28,+201 from GR
+% row 470: input.txt line 470: D is at 18366,14211
+% row 471: input.txt line 471: T is at 17063,13810
+% row 472: input.txt line 472: GN is -223,-1 from TVVNMW
+% row 473: input.txt line 473: NGTFMQ is between CN and WG
+% row 474: input.txt line 474: MRPNDT is between MQKRWF and HTV
+% row 475: input.txt line 475: PMMJQ is between BCWHVR and BRG
+% row 476: input.txt line 476: MJQQJP is +88,+445 from SCRMQF
+% row 477: input.txt line 477: PKSJCK is between MTVHJ and WFHK
+% row 478: input.txt line 478: VDWS is at 18559,14507
+% row 479: input.txt line 479: NG is +155,-403 from TDRMW
+% row 480: input.txt line 480: CMPQS is -252,-25 from TBJWSH
+% row 481: input.txt line 481: QKQJHK is between FMTQ and HNVBQG
+% row 482: input.txt line 482: SQ is between SK and TFCW
+% row 483: input.txt line 483: QQJG is between RQTM and JCNV
+% row 484: input.txt line 484: DTCS is -88,-445 from QRWTGB
+% row 485: input.txt line 485: QNJVSB is at 10059,19107
+% row 486: input.txt line 486: FH is -18,+223 from KFH
+% row 487: input.txt line 487: KNBDJ is between H and NFW
+% row 488: input.txt line 488: TQ is +225,+114 from GT
+% row 489: input.txt line 489: CVK is +133,-93 from S
+% row 490: input.txt line 490: MMBC is between SHTM and CDT
+% row 491: input.txt line 491: BDFBHW is at 8749,19943
+% row 492: input.txt line 492: MFPRD is between NVK and BKFFMF
+% row 493: input.txt line 493: SVF is between CMPQS and DFGP
+% row 494: input.txt line 494: HCD is -28,+201 from GR
+% row 495: input.txt line 495: WW is +42,+181 from FPK
+% row 496: input.txt line 496: MPQGSF is at 17657,13556
+% row 497: input.txt line 497: KJWQSN is +278,-118 from CDT
+% row 498: input.txt line 498: CQJ is between VPMP and NGC
+% row 499: input.txt line 499: VWH is between WM and WK
+% row 500: input.txt line 500: HGSNQ is -53,-203 from RF
+% row 501: input.txt line 501: SDN is between NKQVNV and TDS
+% row 502: input.txt line 502: GWWDDV is at 11144,19949
+% row 503: input.txt line 503: FSDNB is at 17937,12830
+% row 504: input.txt line 504: MQ is at 10860,19931
+% row 505: input.txt line 505: DQPFPK is +158,+9 from NFWWTB
+% row 506: input.txt line 506: WSDR is -47,-5 from SKMT
+% row 507: input.txt line 507: JDKS is +134,+377 from SCM
+% row 508: input.txt line 508: QPDNC is between FWW and QW
+% row 509: input.txt line 509: NTQPNQ is +269,+274 from TNDHG
+% row 510: input.txt line 510: MFPRD is between BWTN and KPRQB
+% row 511: input.txt line 511: WS is +96,+297 from JVNNH
+% row 512: input.txt line 512: TDWB is at 10073,20440
+% row 513: input.txt line 513: RQH is between RGJVP and BCBKR
+% row 514: input.txt line 514: VNN is at 17320,13889
+% row 515: input.txt line 515: JHTSGQ is -49,-321 from DSPG
+% row 516: input.txt line 516: SRBFC is between QSCWP and SJ
+% row 517: input.txt line 517: QK is between WRRBG and FJBJV
+% row 518: input.txt line 518: KW is between DPMC and VMB
+% row 519: input.txt line 519: CKVSCP is +71,-72 from TBTDN
+% row 520: input.txt line 520: DFGP is +148,+2 from CNWN
+% row 521: input.txt line 521: DDGBG is -61,-255 from RDHSH
+% row 522: input.txt line 522: TWPS is between JFFQ and HTSMR
+% row 523: input.txt line 523: SHNPVF is between CRD and DCGPC
+% row 524: input.txt line 524: NFW is -353,-7 from FSVN
+% row 525: input.txt line 525: FKV is at 17236,13996
+% row 526: input.txt line 526: KVRMN is at 18109,13197
+% row 527: input.txt line 527: TQPNC is at 17319,14141
+% row 528: input.txt line 528: BMM is between DB and CJMRJH
+% row 529: input.txt line 529: SWFB is between PGBT and NJWDN
+% row 530: input.txt line 530: NSSB is between RRK and HHFK
+% row 531: input.txt line 531: NWQP is -36,-133 from KWQJPJ
+% row 532: input.txt line 532: SS is at 9363,18429
+% row 533: input.txt line 533: FHKFW is between MJ and HMDHS
+% row 534: input.txt line 534: FN is between MCSQR and VSJQP
+% row 535: input.txt line 535: SQJ is between VGMCTH and WRSNC
+% row 536: input.txt line 536: N is -213,-30 from TFPG
+% row 537: input.txt line 537: SFPRVG is -198,-3 from SNRWW
+% row 538: input.txt line 538: SDW is -152,+133 from WBN
+% row 539: input.txt line 539: S is at 17674,15028
+% row 540: input.txt line 540: HJFPJG is at 16910,13029
+% row 541: input.txt line 541: MRFQQW is between BCVGB and GHPCS
+% row 542: input.txt line 542: WNGQKP is at 18177,13942
+% row 543: input.txt line 543: HTN is at 8431,19211
+% row 544: input.txt line 544: FJQCWK is at 17686,13653
+% row 545: input.txt line 545: TDS is between QTC and QTGSH
+% row 546: input.txt line 546: TS is -283,+46 from DNMK
+% row 547: input.txt line 547: CHDWQ is between HTTFF and NHGP
+% row 548: input.txt line 548: CWT is -202,+159 from HQQTCN
+% row 549: input.txt line 549: HKG is at 9796,19320
+% row 550: input.txt line 550: CGBH is at 17600,13709
+% row 551: input.txt line 551: TMMRW is between QDBKRN and GTD
+% row 552: input.txt line 552: FBKCK is +52,-279 from MSH
+% row 553: input.txt line 553: RMNM is between GNPP and KDFWSS
+% row 554: input.txt line 554: DWWPWD is +29,+112 from JMJS
+% row 555: input.txt line 555: WD is at 17527,13141
+% row 556: input.txt line 556: TTC is -109,+140 from CKKBW
+% row 557: input.txt line 557: HMFFGF is between CTSMH and DFHHVT
+% row 558: input.txt line 558: SJQFWS is at 11177,20593
+% row 559: input.txt line 559: PVP is at 10217,20006
+% row 560: input.txt line 560: FV is +127,-17 from JC
+% row 561: input.txt line 561: WRHPQ is between QRMTGR and CGDMTP
+% row 562: input.txt line 562: QJTV is -197,-113 from TTDRP
+% row 563: input.txt line 563: GPSRW is -222,+285 from PGDDRV
+% row 564: input.txt line 564: HTDSN is +152,-12 from MKK
+% row 565: input.txt line 565: FHQQDS is at 11476,20157
+% row 566: input.txt line 566: HP is -76,+170 from PJ
+% row 567: input.txt line 567: FWW is -118,-365 from RNVRF
+% row 568: input.txt line 568: QMJC is between FMTQ and SB
+% row 569: input.txt line 569: RF is -147,+356 from VBMSD
+% row 570: input.txt line 570: GSPBK is +110,+105 from QTJMTQ
+% row 571: input.txt line 571: RSKDK is -164,-289 from TKPV
+% row 572: input.txt line 572: SHTM is +155,-255 from JNHSD
+% row 573: input.txt line 573: WTQJ is +87,-77 from FNNRC
+% row 574: input.txt line 574: QWTNM is between BT and WMM
+% row 575: input.txt line 575: QJKS is +45,+114 from KQTW
+% row 576: input.txt line 576: RQ is at 17432,14002
+% row 577: input.txt line 577: DMB is -17,-257 from DJM
+% row 578: input.txt line 578: RBHHW is between HKMMC and MBR
+% row 579: input.txt line 579: KNFCPJ is between TGDTR and DNW
+% row 580: input.txt line 580: PVF is at 8798,19195
+% row 581: input.txt line 581: QFT is at 9878,19708
+% row 582: input.txt line 582: SVGV is +314,-278 from TCVNS
+% row 583: input.txt line 583: TTM is +24,-13 from FJDRC
+% row 584: input.txt line 584: BSTSST is between FQ and NB
+% row 585: input.txt line 585: PJQV is +72,+176 from CBT
+% row 586: input.txt line 586: DGFP is +109,+319 from PHWJ
+% row 587: input.txt line 587: QKW is -45,+74 from QFT
+% row 588: input.txt line 588: RJB is -70,+5 from PSJCC
+% row 589: input.txt line 589: PJQV is +72,+176 from HGMBTP
+% row 590: input.txt line 590: TNK is at 9899,19505
+% row 591: input.txt line 591: PJBW is at 17555,14463
+% row 592: input.txt line 592: DPWWSN is -82,+152 from SJPHH
+% row 593: input.txt line 593: JCR is between HMWK and HWM
+% row 594: input.txt line 594: FMGR is between GCD and KCKCR
+% row 595: input.txt line 595: RW is between RGG and WPT
+% row 596: input.txt line 596: CNJW is -285,-101 from QHWH
+% row 597: input.txt line 597: RTSQP is at 10166,20508
+% row 598: input.txt line 598: VMH is between WDJ and SCHTGS
+% row 599: input.txt line 599: HHHVN is +30,-305 from KPRQB
+% row 600: input.txt line 600: HM is +8,+51 from PFB
+% row 601: input.txt line 601: QGQVJ is +33,+362 from MTNWJN
+% row 602: input.txt line 602: DJGVC is between QGSBPC and MQK
+% row 603: input.txt line 603: GHD is -36,-133 from KWQJPJ
+% row 604: input.txt line 604: CG is +154,-152 from PRGV
+% row 605: input.txt line 605: WSBTR is +24,-248 from SMF
+% row 606: input.txt line 606: PTSJ is between DTCS and SCRMQF
+% row 607: input.txt line 607: PCVT is at 9707,20204
+% row 608: input.txt line 608: QKW is -30,-207 from WJRGC
+% row 609: input.txt line 609: CS is between MJ and HMDHS
+% row 610: input.txt line 610: KK is at 9373,20702
+% row 611: input.txt line 611: VBQ is +107,-60 from FGKQ
+% row 612: input.txt line 612: CNQ is between DMFQQB and HTN
+% row 613: input.txt line 613: GJ is -91,+395 from FCS
+% row 614: input.txt line 614: PTMQNW is -206,-142 from RQH
+% row 615: input.txt line 615: CHW is between MKCS and VFV
+% row 616: input.txt line 616: FNSFG is between FQ and TFS
+% row 617: input.txt line 617: K is +292,+330 from JHTSGQ
+% row 618: input.txt line 618: HJWWF is +243,-285 from TKSG
+% row 619: input.txt line 619: KPQ is between PHTF and DTW
+% row 620: input.txt line 620: PDNQ is -241,+24 from RHHJS
+% row 621: input.txt line 621: RHKSBM is +291,+178 from CQ
+% row 622: input.txt line 622: NTQPNQ is between PCNGV and BHM
+% row 623: input.txt line 623: JHS is between DSFMJ and BFDVT
+% row 624: input.txt line 624: SKKH is between PRGV and WWQ
+% row 625: input.txt line 625: GHCMGV is between CKHJB and CMG
+% row 626: input.txt line 626: QGWSJ is at 17661,13417
+% row 627: input.txt line 627: TDWB is between DCGPC and CRD
+% row 628: input.txt line 628: DSPG is between J and GMFTJ
+% row 629: input.txt line 629: RQKKNG is -19,-64 from WRHPQ
+% row 630: input.txt line 630: QMHBG is between VNTVCR and WGDG
+% row 631: input.txt line 631: SHTM is -278,+118 from CK
+% row 632: input.txt line 632: PQSJB is between RR and W
+% row 633: input.txt line 633: PRQCDD is -132,-67 from KGQQ
+% row 634: input.txt line 634: SW is between SVTV and TWSS
+% row 635: input.txt line 635: QH is +114,-189 from MJG
+% row 636: input.txt line 636: PH is -372,+230 from FSDNB
+% row 637: input.txt line 637: BBJTGN is between FWW and QW
+% row 638: input.txt line 638: PVF is between TGDF and JNVQK
+% row 639: input.txt line 639: TTNK is between CQ and QPJJ
+% row 640: input.txt line 640: PG is between SWCJ and CHW
+% row 641: input.txt line 641: KJDWK is between DG and DTCNC
+% row 642: input.txt line 642: QKJF is between DNF and CSWC
+% row 643: input.txt line 643: PTPPJV is between TNQT and NC
+% row 644: input.txt line 644: HGSVB is between RVN and CFNDC
+% row 645: input.txt line 645: TWSS is -79,-78 from NMCNPW
+% row 646: input.txt line 646: DVVJJW is between QJN and NBDPS
+% row 647: input.txt line 647: HTDSN is +152,-12 from SJQFWS
+% row 648: input.txt line 648: PGBT is -154,-68 from HNRK
+% row 649: input.txt line 649: V is at 17487,13654
+% row 650: input.txt line 650: QTGSH is between DNW and TGDTR
+% row 651: input.txt line 651: MGRJ is between CVNTSK and BP
+% row 652: input.txt line 652: RSFQS is between JBSRH and CPJ
+% row 653: input.txt line 653: HHR is between FRVS and WVH
+% row 654: input.txt line 654: HGFNN is -169,-261 from PK
+% row 655: input.txt line 655: HJ is between FD and KV
+% row 656: input.txt line 656: SPD is at 9431,20155
+% row 657: input.txt line 657: KCPJJC is between MGB and GQS
+% row 658: input.txt line 658: RQQSDT is between MNKTF and RTNGPP
+% row 659: input.txt line 659: VT is -134,+55 from HCPHRW
+% row 660: input.txt line 660: FHFP is between DDW and RVPPH
+% row 661: input.txt line 661: FMBHRB is between CMRGVM and HT
+% row 662: input.txt line 662: GWGMWF is between MJQQJP and QRWTGB
+% row 663: input.txt line 663: RJ is -185,+133 from JVDF
+% row 664: input.txt line 664: KCTKV is between WD and FH
+% row 665: input.txt line 665: HMG is -105,+6 from FVNRRB
+% row 666: input.txt line 666: PGDDRV is at 17766,13931
+% row 667: input.txt line 667: GPGJ is at 9101,18967
+% row 668: input.txt line 668: BTGN is -148,-2 from CMPQS
+% row 669: input.txt line 669: HKV is between DTW and PHTF
+% row 670: input.txt line 670: VBMSD is between KWGTRG and QGWSJ
+% row 671: input.txt line 671: KH is -1,+43 from CTH
+% row 672: input.txt line 672: WJGHS is +14,+140 from PKFKGF
+% row 673: input.txt line 673: PGJWP is between WJGHS and KTV
+% row 674: input.txt line 674: GHG is between QTWKCM and CWT
+% row 675: input.txt line 675: NMGWTN is between KDJR and WMNG
+% row 676: input.txt line 676: TTTDW is at 10072,19245
+% row 677: input.txt line 677: JD is -361,+286 from GGT
+% row 678: input.txt line 678: QTPHJQ is between TFCW and FMBHRB
+% row 679: input.txt line 679: QVRBHB is between NRRQH and JGCV
+% row 680: input.txt line 680: HNDQM is -76,+386 from MS
+% row 681: input.txt line 681: PFFVWN is between SVVKCW and WHT
+% row 682: input.txt line 682: QJSVD is +205,-122 from TQJWSD
+% row 683: input.txt line 683: KSMG is -44,-189 from MK
+% row 684: input.txt line 684: RVPPH is -39,-138 from TTC
+% row 685: input.txt line 685: DWR is between VMB and DPMC
+% row 686: input.txt line 686: RK is +159,+113 from G
+% row 687: input.txt line 687: VFK is -271,-170 from DKVV
+% row 688: input.txt line 688: DMB is -17,-257 from JPSPT
+% row 689: input.txt line 689: TTQKVB is between PDTKCN and WPDB
+% row 690: input.txt line 690: F is -55,-108 from RHTMW
+% row 691: input.txt line 691: JDKS is +134,+377 from RMNM
+% row 692: input.txt line 692: GSVB is -77,-208 from CDTRPR
+% row 693: input.txt line 693: FGVRVG is at 10099,20047
+% row 694: input.txt line 694: CSM is -72,-303 from PK
+% row 695: input.txt line 695: QGSBPC is at 10194,20271
+% row 696: input.txt line 696: KH is -100,+395 from QPDJWW
+% row 697: input.txt line 697: NBBT is +201,+67 from BDPRK
+% row 698: input.txt line 698: VBT is +133,+172 from GTWPH
+% row 699: input.txt line 699: VS is -187,-20 from QC
+% row 700: input.txt line 700: RMRB is +249,-137 from PM
+% row 701: input.txt line 701: DJGVC is between HJVW and MQK
+% row 702: input.txt line 702: VQV is -186,-187 from NBQSGJ
+% row 703: input.txt line 703: FTGPKV is -35,+36 from CSFW
+% row 704: input.txt line 704: FTF is between WJP and HCCQVD
+% row 705: input.txt line 705: VWH is between WK and SWCJ
+% row 706: input.txt line 706: SVJGSP is +213,-28 from QWQ
+% row 707: input.txt line 707: FSCWVH is between VSGD and WCPT
+% row 708: input.txt line 708: PT is between RVN and CFNDC
+% row 709: input.txt line 709: RGNG is -82,+157 from FT
+% row 710: input.txt line 710: NC is between BV and NR
+% row 711: input.txt line 711: WMDJG is at 17664,13952
+% row 712: input.txt line 712: TFFVR is between WF and TVT
+% row 713: input.txt line 713: QNJVSB is +206,-216 from BGSR
+% row 714: input.txt line 714: JF is between SHWK and KFGCNF
+% row 715: input.txt line 715: FHT is at 9629,20587
+% row 716: input.txt line 716: VK is between DWWPWD and QKQS
+% row 717: input.txt line 717: VRGQPB is -3,-114 from JVMVGH
+% row 718: input.txt line 718: QSCWP is between MFJFGN and WWS
+% row 719: input.txt line 719: FMGJTB is at 9642,20401
+% row 720: input.txt line 720: VFV is -52,+6 from QPDNC
+% row 721: input.txt line 721: TQNSRN is +73,+81 from FVCGC
+% row 722: input.txt line 722: GHCMGV is between CMG and KFNCP
+% row 723: input.txt line 723: PGKNJG is -224,+227 from RVVG
+% row 724: input.txt line 724: QGQVJ is +65,-146 from NGTFMQ
+% row 725: input.txt line 725: GWJTVG is between RGNG and VJDGF
+% row 726: input.txt line 726: CPJ is between DH and KNT
+% row 727: input.txt line 727: SDW is -152,+133 from BQV
+% row 728: input.txt line 728: HJ is between DTFPH and KV
+% row 729: input.txt line 729: BFDVT is +205,+30 from KMFT
+% row 730: input.txt line 730: BDFBHW is between RSKDK and JS
+% row 731: input.txt line 731: WJJD is -73,-81 from GN
+% row 732: input.txt line 732: VWH is between PTSM and TCVNS
+% row 733: input.txt line 733: CJKF is -207,+98 from NTFBPW
+% row 734: input.txt line 734: MVCFQR is +406,+412 from BD
+% row 735: input.txt line 735: VTMG is between HQST and CNCJT
+% row 736: input.txt line 736: SPP is -14,-140 from KTV
+% row 737: input.txt line 737: TBWC is between DFHHVT and CTSMH
+% row 738: input.txt line 738: TBNW is between WSDR and BVGR
+% row 739: input.txt line 739: QVN is +130,-271 from BCPSS
+% row 740: input.txt line 740: DWR is +103,-68 from GBWNTG
+% row 741: input.txt line 741: BGMM is +130,-33 from BDFSV
+% row 742: input.txt line 742: KJDWK is +148,+35 from QWSPRH
+% row 743: input.txt line 743: SM is -193,+329 from JPSPT
+% row 744: input.txt line 744: KCPJJC is at 10212,19395
+% row 745: input.txt line 745: SCJNH is +41,-176 from HM
+% row 746: input.txt line 746: TDS is between DHFF and MV
+% row 747: input.txt line 747: PBSDV is between VTSB and KVPCT
+% row 748: input.txt line 748: FBWPPS is -16,+234 from DKDFT
+% row 749: input.txt line 749: FKJ is between VJCH and NQDN
+% row 750: input.txt line 750: GCHHGQ is between RVTMF and BJV
+% row 751: input.txt line 751: VRGQPB is -3,-114 from HFTFBN
+% row 752: input.txt line 752: SPD is between DR and FVR
+% row 753: input.txt line 753: BVGR is between JNFPBQ and DDBTPV
+% row 754: input.txt line 754: TSMGP is at 17096,13415
+% row 755: input.txt line 755: JVWKQC is between BCPSS and NWCP
+% row 756: input.txt line 756: RQTM is at 17716,13573
+% row 757: input.txt line 757: HCHGR is between VSFVR and CNJW
+% row 758: input.txt line 758: P is +441,+73 from CRFG
+% row 759: input.txt line 759: JQ is -147,-88 from TCDWH
+% row 760: input.txt line 760: BQC is between SF and TVTNRJ
+% row 761: input.txt line 761: HKV is between MGJRSF and TNWPS
+% row 762: input.txt line 762: NWQP is between KPCV and MBQTBR
+% row 763: input.txt line 763: WJR is +77,+208 from HKHFMF
+% row 764: input.txt line 764: CJ is between GMHQ and JQ
+% row 765: input.txt line 765: RC is at 10927,19599
+% row 766: input.txt line 766: CKVSCP is between HNKMWK and HWN
+% row 767: input.txt line 767: HCWDKF is -110,+155 from BWQ
+% row 768: input.txt line 768: CFHPRM is between SC and DFBWC
+% row 769: input.txt line 769: DQPFPK is at 9560,19481
+% row 770: input.txt line 770: TSSSHK is -14,-307 from CRFG
+% row 771: input.txt line 771: Q is -354,+324 from DGMJ
+% row 772: input.txt line 772: QQG is between NVN and WVFJRB
+% row 773: input.txt line 773: SDP is +2,+53 from DQTDNG
+% row 774: input.txt line 774: QMDJD is between TWJMD and RDHSH
+% row 775: input.txt line 775: DQTDNG is +62,-146 from R
+% row 776: input.txt line 776: SCM is between DMFQQB and GPGJ
+% row 777: input.txt line 777: HHW is -32,-148 from WWS
+% row 778: input.txt line 778: PWCBQQ is +122,+299 from JHFH
+% row 779: input.txt line 779: VBT is +133,+172 from NGMDHW
+% row 780: input.txt line 780: JQFGFB is +150,-134 from MCSQR
+% row 781: input.txt line 781: BBWB is +72,+181 from HGTD
+% row 782: input.txt line 782: TWJMD is +61,+255 from VMCWBW
+% row 783: input.txt line 783: VJHPMM is +146,+287 from KGQG
+% row 784: input.txt line 784: SCJNH is +41,-176 from RTSQP
+% row 785: input.txt line 785: QJFVNF is at 10710,19997
+% row 786: input.txt line 786: BDTG is between HWQVCJ and QSCWP
+% row 787: input.txt line 787: PG is -215,-134 from PBSDV
+% row 788: input.txt line 788: FVR is -182,-342 from NT
+% row 789: input.txt line 789: PKSJCK is between JBR and SVGV
+% row 790: input.txt line 790: MGJRSF is between BCPSS and NWCP
+% row 791: input.txt line 791: CNHRDB is between CMV and SFPRVG
+% row 792: input.txt line 792: FHQQDS is +75,-339 from WGDVMS
+% row 793: input.txt line 793: SMF is at 9502,19093
+% row 794: input.txt line 794: HMBWBR is at 10130,20953
+% row 795: input.txt line 795: FM is -389,+300 from FMGR
+% row 796: input.txt line 796: KPQ is between DSFHHR and TTTDW
+% row 797: input.txt line 797: NRW is between PBNJQ and JQRB
+% row 798: input.txt line 798: NR is between HCWDKF and GCSW
+% row 799: input.txt line 799: HNDQM is -76,+386 from BGPGQH
+% row 800: input.txt line 800: MHPBJ is between FTGPKV and QF
+% row 801: input.txt line 801: BH is +299,-8 from HBKQNW
+% row 802: input.txt line 802: KG is between DR and FVR
+% row 803: input.txt line 803: RGG is +393,+155 from FBMDND
+% row 804: input.txt line 804: GK is +258,-3 from BCG
+804 910 2759
+1 354 -1
+1 606 2
+1 622 -1
+2 49 -1
+2 731 1
+2 909 120
+2 910 338
+3 447 -1
+3 483 2
+3 531 -1
+4 391 -1
+4 733 -1
+4 875 2
+5 305 -1
+5 389 1
+5 909 128
+5 910 -189
+6 536 -1
+6 830 2
+6 860 -1
+7 206 -1
+7 259 2
+7 730 -1
+8 225 -1
+8 446 1
+8 909 14
+8 910 -141
+9 211 -1
+9 492 1
+9 909 -353
+9 910 -7
+10 448 -1
+10 553 2
+10 593 -1
+11 404 1
+11 497 -1
+11 909 -225
+11 910 -268
+12 399 -1
+12 764 -1
+12 890 2
+13 601 1
+13 909 9619
+13 910 18820
+14 82 -1
+14 216 2
+14 304 -1
+15 359 1
+15 761 -1
+15 909 241
+15 910 -24
+16 563 1
+16 909 17999
+16 910 14586
+17 74 2
+17 168 -1
+17 890 -1
+18 80 1
+18 909 17219
+18 910 13363
+19 573 -1
+19 793 2
+19 888 -1
+20 35 -1
+20 96 -1
+20 445 2
+21 3 -1
+21 524 -1
+21 868 2
+22 502 -1
+22 680 -1
+22 847 2
+23 432 1
+23 909 17292
+23 910 14335
+24 200 2
+24 644 -1
+24 760 -1
+25 5 1
+25 909 9112
+25 910 20339
+26 877 1
+26 909 18359
+26 910 14378
+27 62 -1
+27 335 1
+27 909 158
+27 910 60
+28 1 1
+28 909 18015
+28 910 13910
+29 129 1
+29 750 -1
+29 909 -103
+29 910 -136
+30 111 -1
+30 619 2
+30 809 -1
+31 182 1
+31 909 10265
+31 910 19686
+32 736 1
+32 784 -1
+32 909 213
+32 910 -28
+33 170 -1
+33 455 2
+33 670 -1
+34 129 1
+34 521 -1
+34 909 8
+34 910 51
+35 694 1
+35 787 -1
+35 909 162
+35 910 63
+36 177 -1
+36 411 2
+36 626 -1
+37 265 -1
+37 657 1
+37 909 -70
+37 910 5
+38 330 -1
+38 335 -1
+38 803 2
+39 343 1
+39 909 11042
+39 910 19664
+40 354 1
+40 739 -1
+40 909 -52
+40 910 187
+41 228 -1
+41 429 2
+41 583 -1
+42 622 -1
+42 867 1
+42 909 52
+42 910 -187
+43 188 -1
+43 271 1
+43 909 -169
+43 910 -261
+44 75 -1
+44 765 1
+44 909 50
+44 910 70
+45 131 2
+45 162 -1
+45 401 -1
+46 35 2
+46 391 -1
+46 733 -1
+47 412 1
+47 909 18065
+47 910 13491
+48 362 -1
+48 883 1
+48 909 -234
+48 910 -119
+49 108 -1
+49 262 2
+49 814 -1
+50 69 1
+50 581 -1
+50 909 203
+50 910 49
+51 351 -1
+51 360 2
+51 811 -1
+52 427 -1
+52 443 2
+52 849 -1
+53 848 1
+53 873 -1
+53 909 42
+53 910 -8
+54 161 -1
+54 837 -1
+54 879 2
+55 198 2
+55 720 -1
+55 845 -1
+56 217 -1
+56 617 2
+56 871 -1
+57 347 -1
+57 395 1
+57 909 -73
+57 910 -194
+58 466 2
+58 487 -1
+58 779 -1
+59 4 1
+59 688 -1
+59 909 -224
+59 910 227
+60 157 2
+60 174 -1
+60 618 -1
+61 547 -1
+61 707 1
+61 909 -54
+61 910 -108
+62 32 2
+62 740 -1
+62 821 -1
+63 269 -1
+63 275 -1
+63 276 2
+64 773 2
+64 853 -1
+64 862 -1
+65 241 1
+65 791 -1
+65 909 201
+65 910 -189
+66 139 -1
+66 318 -1
+66 475 2
+67 91 -1
+67 409 2
+67 666 -1
+68 453 1
+68 686 -1
+68 909 220
+68 910 -55
+69 440 1
+69 604 -1
+69 909 154
+69 910 129
+70 848 1
+70 909 11155
+70 910 20399
+71 69 1
+71 909 9428
+71 910 18750
+72 99 -1
+72 475 -1
+72 784 2
+73 215 1
+73 877 -1
+73 909 -260
+73 910 118
+74 72 1
+74 756 -1
+74 909 -158
+74 910 -159
+75 493 -1
+75 543 -1
+75 654 2
+76 306 2
+76 482 -1
+76 752 -1
+77 36 2
+77 465 -1
+77 529 -1
+78 298 1
+78 909 17553
+78 910 13286
+79 416 -1
+79 762 1
+79 909 73
+79 910 194
+80 115 -1
+80 228 -1
+80 331 2
+81 570 -1
+81 585 -1
+81 824 2
+82 318 1
+82 807 -1
+82 909 -44
+82 910 -252
+83 175 2
+83 458 -1
+83 617 -1
+84 233 2
+84 392 -1
+84 896 -1
+85 509 -1
+85 797 1
+85 909 -252
+85 910 5
+86 297 -1
+86 316 -1
+86 884 2
+87 44 1
+87 563 -1
+87 909 -53
+87 910 -101
+88 639 1
+88 909 17459
+88 910 13247
+89 62 1
+89 247 -1
+89 909 -132
+89 910 183
+90 568 1
+90 869 -1
+90 909 -151
+90 910 179
+91 97 1
+91 909 10717
+91 910 21052
+92 572 2
+92 737 -1
+92 823 -1
+93 63 -1
+93 719 1
+93 909 -88
+93 910 42
+94 636 -1
+94 749 -1
+94 815 2
+95 171 -1
+95 365 1
+95 909 -82
+95 910 -27
+96 778 1
+96 909 10094
+96 910 20090
+97 513 -1
+97 708 1
+97 909 -321
+97 910 18
+98 139 1
+98 909 10716
+98 910 19580
+99 106 1
+99 909 17417
+99 910 13871
+100 294 1
+100 909 9738
+100 910 20579
+101 52 2
+101 359 -1
+101 652 -1
+102 61 1
+102 401 -1
+102 909 -215
+102 910 141
+103 299 -1
+103 641 2
+103 820 -1
+104 462 -1
+104 836 1
+104 909 -78
+104 910 -261
+105 311 -1
+105 620 -1
+105 658 2
+106 207 -1
+106 714 2
+106 903 -1
+107 55 -1
+107 107 2
+107 874 -1
+108 109 1
+108 834 -1
+108 909 260
+108 910 -211
+109 60 -1
+109 189 -1
+109 565 2
+110 68 -1
+110 114 -1
+110 884 2
+111 124 -1
+111 155 -1
+111 484 2
+112 203 2
+112 369 -1
+112 774 -1
+113 382 2
+113 582 -1
+113 771 -1
+114 317 1
+114 909 11001
+114 910 20392
+115 420 1
+115 588 -1
+115 909 171
+115 910 -62
+116 111 -1
+116 260 2
+116 809 -1
+117 2 2
+117 20 -1
+117 172 -1
+118 29 -1
+118 864 1
+118 909 -260
+118 910 211
+119 64 -1
+119 674 1
+119 909 -436
+119 910 -287
+120 552 1
+120 909 10946
+120 910 19987
+121 714 1
+121 909 9615
+121 910 19777
+122 576 2
+122 592 -1
+122 646 -1
+123 223 -1
+123 499 1
+123 909 103
+123 910 -68
+124 671 1
+124 748 -1
+124 909 -19
+124 910 -64
+125 670 1
+125 889 -1
+125 909 -393
+125 910 -155
+126 377 -1
+126 901 1
+126 909 87
+126 910 -77
+127 25 -1
+127 98 -1
+127 780 2
+128 777 1
+128 858 -1
+128 909 145
+128 910 69
+129 11 -1
+129 70 2
+129 489 -1
+130 222 -1
+130 548 1
+130 909 -288
+130 910 -76
+131 237 1
+131 827 -1
+131 909 -55
+131 910 -335
+132 85 -1
+132 433 -1
+132 906 2
+133 356 1
+133 909 9743
+133 910 19769
+134 250 -1
+134 575 -1
+134 710 2
+135 312 1
+135 700 -1
+135 909 -261
+135 910 -143
+136 144 -1
+136 634 1
+136 909 -69
+136 910 -100
+137 384 -1
+137 654 1
+137 909 4
+137 910 -88
+138 261 -1
+138 374 -1
+138 438 2
+139 118 -1
+139 256 1
+139 909 171
+139 910 64
+140 282 -1
+140 388 2
+140 758 -1
+141 48 -1
+141 396 2
+141 520 -1
+142 161 -1
+142 743 1
+142 909 -26
+142 910 52
+143 367 -1
+143 369 2
+143 597 -1
+144 346 -1
+144 355 1
+144 909 132
+144 910 -116
+145 522 -1
+145 894 1
+145 909 118
+145 910 -163
+146 15 1
+146 909 10933
+146 910 20250
+147 106 -1
+147 565 -1
+147 751 2
+148 229 -1
+148 514 2
+148 767 -1
+149 30 2
+149 274 -1
+149 704 -1
+150 269 1
+150 524 -1
+150 909 -72
+150 910 -181
+151 270 2
+151 839 -1
+151 891 -1
+152 117 -1
+152 342 2
+152 344 -1
+153 145 2
+153 371 -1
+153 712 -1
+154 417 -1
+154 574 1
+154 909 -30
+154 910 224
+155 340 -1
+155 788 1
+155 909 -14
+155 910 -307
+156 552 -1
+156 850 1
+156 909 -63
+156 910 -127
+157 495 -1
+157 596 1
+157 909 205
+157 910 -122
+158 484 1
+158 690 -1
+158 909 -80
+158 910 -130
+159 436 2
+159 541 -1
+159 725 -1
+160 179 -1
+160 498 1
+160 909 -55
+160 910 -104
+161 252 1
+161 405 -1
+161 909 -246
+161 910 13
+162 119 -1
+162 800 2
+162 829 -1
+163 528 1
+163 909 10677
+163 910 19709
+164 812 -1
+164 899 1
+164 909 -287
+164 910 136
+165 51 1
+165 582 -1
+165 909 -38
+165 910 204
+166 399 1
+166 909 17732
+166 910 14503
+167 245 2
+167 313 -1
+167 452 -1
+168 254 1
+168 840 -1
+168 909 155
+168 910 -39
+169 462 2
+169 519 -1
+169 761 -1
+170 441 -1
+170 537 2
+170 635 -1
+171 826 1
+171 909 9281
+171 910 19910
+172 472 2
+172 479 -1
+172 706 -1
+173 728 -1
+173 831 1
+173 909 -50
+173 910 -145
+174 187 1
+174 833 -1
+174 909 110
+174 910 -121
+175 307 1
+175 400 -1
+175 909 -51
+175 910 -48
+176 393 2
+176 678 -1
+176 904 -1
+177 568 -1
+177 805 2
+177 843 -1
+178 835 1
+178 909 9485
+178 910 20380
+179 273 -1
+179 361 -1
+179 900 2
+180 826 -1
+180 905 1
+180 909 -93
+180 910 -106
+181 538 1
+181 579 -1
+181 909 -19
+181 910 -475
+182 512 -1
+182 656 1
+182 909 -185
+182 910 133
+183 118 -1
+183 330 -1
+183 643 2
+184 101 -1
+184 514 -1
+184 785 2
+185 456 -1
+185 550 -1
+185 770 2
+186 33 1
+186 133 -1
+186 909 -16
+186 910 234
+187 530 1
+187 909 9921
+187 910 19989
+188 167 -1
+188 642 1
+188 909 -50
+188 910 327
+189 158 -1
+189 442 -1
+189 686 2
+190 104 1
+190 909 9362
+190 910 19247
+191 230 -1
+191 232 1
+191 909 -112
+191 910 -42
+192 838 1
+192 909 11085
+192 910 19894
+193 268 2
+193 619 -1
+193 681 -1
+194 118 -1
+194 904 1
+194 909 171
+194 910 64
+195 73 1
+195 909 11093
+195 910 20938
+196 568 1
+196 838 -1
+196 909 -151
+196 910 179
+197 162 1
+197 621 -1
+197 909 215
+197 910 -141
+198 149 -1
+198 479 1
+198 909 165
+198 910 7
+199 405 1
+199 909 17444
+199 910 13283
+200 48 -1
+200 396 2
+200 835 -1
+201 27 -1
+201 328 -1
+201 383 2
+202 31 -1
+202 612 1
+202 909 -291
+202 910 -178
+203 277 -1
+203 597 2
+203 796 -1
+204 386 1
+204 467 -1
+204 909 64
+204 910 16
+205 633 -1
+205 664 -1
+205 832 2
+206 45 -1
+206 488 2
+206 642 -1
+207 444 -1
+207 640 -1
+207 672 2
+208 329 2
+208 427 -1
+208 849 -1
+209 57 -1
+209 169 -1
+209 449 2
+210 198 -1
+210 663 1
+210 909 -63
+210 910 173
+211 229 1
+211 352 -1
+211 909 164
+211 910 289
+212 483 -1
+212 731 -1
+212 819 2
+213 134 -1
+213 573 -1
+213 868 2
+214 323 -1
+214 792 1
+214 909 127
+214 910 -17
+215 474 -1
+215 772 1
+215 909 158
+215 910 9
+216 101 2
+216 277 -1
+216 866 -1
+217 281 -1
+217 403 1
+217 909 200
+217 910 185
+218 689 1
+218 865 -1
+218 909 75
+218 910 -339
+219 315 -1
+219 336 2
+219 560 -1
+220 246 -1
+220 764 2
+220 872 -1
+221 322 -1
+221 797 2
+221 818 -1
+222 11 1
+222 738 -1
+222 909 79
+222 910 78
+223 481 1
+223 558 -1
+223 909 -53
+223 910 -251
+224 660 1
+224 909 10577
+224 910 19828
+225 457 -1
+225 810 1
+225 909 -259
+225 910 -3
+226 581 1
+226 790 -1
+226 909 -197
+226 910 -113
+227 32 -1
+227 293 -1
+227 454 2
+228 176 -1
+228 238 1
+228 909 -91
+228 910 395
+229 66 -1
+229 250 2
+229 555 -1
+230 435 -1
+230 580 -1
+230 769 2
+231 373 -1
+231 506 2
+231 676 -1
+232 402 2
+232 533 -1
+232 732 -1
+233 10 -1
+233 321 2
+233 508 -1
+234 210 -1
+234 362 2
+234 366 -1
+235 90 2
+235 516 -1
+235 715 -1
+236 102 1
+236 858 -1
+236 909 -72
+236 910 -303
+237 375 1
+237 579 -1
+237 909 -19
+237 910 -475
+238 718 1
+238 776 -1
+238 909 158
+238 910 159
+239 115 -1
+239 331 2
+239 443 -1
+240 598 -1
+240 729 -1
+240 798 2
+241 141 1
+241 909 8509
+241 910 19023
+242 41 2
+242 819 -1
+242 842 -1
+243 302 -1
+243 549 2
+243 863 -1
+244 205 2
+244 298 -1
+244 745 -1
+245 367 1
+245 509 -1
+245 909 -252
+245 910 5
+246 336 1
+246 637 -1
+246 909 148
+246 910 35
+247 26 1
+247 706 -1
+247 909 124
+247 910 -280
+248 19 1
+248 855 -1
+248 909 39
+248 910 -28
+249 231 1
+249 759 -1
+249 909 -311
+249 910 283
+250 163 -1
+250 471 1
+250 909 165
+250 910 268
+251 485 1
+251 909 8674
+251 910 18776
+252 239 1
+252 382 -1
+252 909 -129
+252 910 -28
+253 492 2
+253 659 -1
+253 721 -1
+254 193 2
+254 632 -1
+254 813 -1
+255 165 1
+255 572 -1
+255 909 356
+255 910 -153
+256 191 1
+256 831 -1
+256 909 -256
+256 910 -192
+257 649 -1
+257 812 -1
+257 869 2
+258 194 2
+258 308 -1
+258 613 -1
+259 283 1
+259 708 -1
+259 909 173
+259 910 -243
+260 377 2
+260 469 -1
+260 855 -1
+261 744 1
+261 909 16448
+261 910 13141
+262 481 1
+262 677 -1
+262 909 -53
+262 910 -251
+263 231 -1
+263 537 -1
+263 548 2
+264 203 2
+264 286 -1
+264 774 -1
+265 154 2
+265 615 -1
+265 881 -1
+266 594 1
+266 696 -1
+266 909 45
+266 910 114
+267 110 -1
+267 491 2
+267 675 -1
+268 38 -1
+268 86 -1
+268 597 2
+269 52 -1
+269 570 -1
+269 898 2
+270 413 1
+270 680 -1
+270 909 59
+270 910 71
+271 50 2
+271 333 -1
+271 497 -1
+272 646 1
+272 909 17066
+272 910 13199
+273 1 -1
+273 723 2
+273 886 -1
+274 205 -1
+274 240 2
+274 885 -1
+275 42 1
+275 135 -1
+275 909 127
+275 910 187
+276 8 1
+276 779 -1
+276 909 4
+276 910 -248
+277 386 1
+277 554 -1
+277 909 64
+277 910 16
+278 340 -1
+278 677 1
+278 909 82
+278 910 -37
+279 53 -1
+279 255 1
+279 909 -69
+279 910 -214
+280 384 1
+280 758 -1
+280 909 271
+280 910 -17
+281 460 1
+281 728 -1
+281 909 -50
+281 910 -145
+282 247 -1
+282 766 -1
+282 794 2
+283 836 1
+283 909 9653
+283 910 20589
+284 49 1
+284 882 -1
+284 909 -48
+284 910 -187
+285 655 1
+285 909 17609
+285 910 13887
+286 236 -1
+286 897 1
+286 909 24
+286 910 -248
+287 257 1
+287 716 -1
+287 909 -82
+287 910 152
+288 486 -1
+288 820 1
+288 909 154
+288 910 68
+289 536 1
+289 909 9668
+289 910 19415
+290 408 1
+290 909 17765
+290 910 14318
+291 172 -1
+291 251 1
+291 909 -130
+291 910 33
+292 230 1
+292 909 16584
+292 910 13309
+293 449 1
+293 498 -1
+293 909 35
+293 910 -9
+294 378 1
+294 909 16860
+294 910 13245
+295 67 -1
+295 415 2
+295 420 -1
+296 138 -1
+296 590 1
+296 909 -43
+296 910 99
+297 353 2
+297 544 -1
+297 591 -1
+298 227 -1
+298 288 1
+298 909 30
+298 910 -224
+299 150 1
+299 300 -1
+299 909 -120
+299 910 -115
+300 295 -1
+300 562 1
+300 909 -206
+300 910 -142
+301 23 1
+301 342 -1
+301 909 299
+301 910 -8
+302 14 -1
+302 188 -1
+302 607 2
+303 151 2
+303 307 -1
+303 368 -1
+304 34 -1
+304 487 1
+304 909 -4
+304 910 248
+305 479 1
+305 687 -1
+305 909 -124
+305 910 280
+306 91 1
+306 909 10579
+306 910 19412
+307 47 1
+307 866 -1
+307 909 -30
+307 910 305
+308 163 -1
+308 707 1
+308 909 -54
+308 910 -108
+309 225 1
+309 909 8847
+309 910 18369
+310 92 -1
+310 195 2
+310 662 -1
+311 461 1
+311 660 -1
+311 909 406
+311 910 412
+312 504 1
+312 909 17630
+312 910 14038
+313 428 -1
+313 465 -1
+313 652 2
+314 320 -1
+314 482 1
+314 909 -314
+314 910 278
+315 120 2
+315 258 -1
+315 564 -1
+316 882 1
+316 909 16919
+316 910 12597
+317 9 2
+317 376 -1
+317 559 -1
+318 110 -1
+318 618 1
+318 909 -153
+318 910 -117
+319 212 1
+319 909 17461
+319 910 13396
+320 332 1
+320 535 -1
+320 909 7
+320 910 30
+321 630 -1
+321 878 1
+321 909 202
+321 910 -159
+322 450 2
+322 856 -1
+322 905 -1
+323 314 1
+323 635 -1
+323 909 220
+323 910 50
+324 172 2
+324 660 -1
+324 668 -1
+325 303 -1
+325 322 2
+325 878 -1
+326 13 -1
+326 251 -1
+326 430 2
+327 90 2
+327 701 -1
+327 715 -1
+328 350 -1
+328 766 -1
+328 794 2
+329 125 -1
+329 445 2
+329 577 -1
+330 373 2
+330 546 -1
+330 589 -1
+331 268 2
+331 681 -1
+331 768 -1
+332 604 -1
+332 765 1
+332 909 50
+332 910 70
+333 95 -1
+333 464 1
+333 909 -77
+333 910 -100
+334 379 1
+334 909 10567
+334 910 20751
+335 783 1
+335 909 9539
+335 910 20645
+336 370 -1
+336 422 1
+336 909 32
+336 910 148
+337 83 -1
+337 154 -1
+337 775 2
+338 51 -1
+338 542 -1
+338 543 2
+339 306 1
+339 419 -1
+339 909 113
+339 910 63
+340 592 1
+340 909 17018
+340 910 12757
+341 734 1
+341 909 9714
+341 910 19563
+342 44 -1
+342 113 -1
+342 844 2
+343 185 -1
+343 440 1
+343 909 154
+343 910 129
+344 28 -1
+344 578 1
+344 909 -263
+344 910 33
+345 70 -1
+345 97 1
+345 909 -9
+345 910 78
+346 204 -1
+346 700 1
+346 909 -84
+346 910 -41
+347 16 2
+347 351 -1
+347 811 -1
+348 208 -1
+348 415 -1
+348 480 2
+349 358 1
+349 770 -1
+349 909 132
+349 910 -60
+350 107 1
+350 218 -1
+350 909 -105
+350 910 6
+351 282 -1
+351 783 1
+351 909 138
+351 910 -142
+352 243 2
+352 383 -1
+352 798 -1
+353 21 -1
+353 128 -1
+353 730 2
+354 495 1
+354 644 -1
+354 909 124
+354 910 23
+355 132 2
+355 224 -1
+355 363 -1
+356 43 2
+356 215 -1
+356 806 -1
+357 599 -1
+357 864 1
+357 909 18
+357 910 -43
+358 37 1
+358 909 17029
+358 910 13782
+359 132 -1
+359 682 1
+359 909 87
+359 910 58
+360 523 1
+360 909 10163
+360 910 20069
+361 173 -1
+361 719 2
+361 906 -1
+362 159 2
+362 177 -1
+362 626 -1
+363 171 2
+363 279 -1
+363 370 -1
+364 410 -1
+364 421 1
+364 909 -149
+364 910 357
+365 227 -1
+365 574 -1
+365 818 2
+366 232 -1
+366 737 2
+366 744 -1
+367 72 -1
+367 199 2
+367 776 -1
+368 56 1
+368 454 -1
+368 909 18
+368 910 193
+369 45 -1
+369 603 1
+369 909 50
+369 910 -327
+370 278 -1
+370 522 1
+370 909 123
+370 910 214
+371 872 1
+371 909 17744
+371 910 13966
+372 616 2
+372 632 -1
+372 813 -1
+373 439 2
+373 649 -1
+373 812 -1
+374 158 1
+374 376 -1
+374 909 -214
+374 910 -80
+375 204 1
+375 909 18299
+375 910 14460
+376 825 1
+376 909 11084
+376 910 19977
+377 326 2
+377 435 -1
+377 556 -1
+378 89 2
+378 476 -1
+378 528 -1
+379 291 -1
+379 620 -1
+379 658 2
+380 650 2
+380 853 -1
+380 862 -1
+381 220 1
+381 272 -1
+381 909 140
+381 910 71
+382 7 -1
+382 237 -1
+382 430 2
+383 165 -1
+383 339 2
+383 900 -1
+384 186 -1
+384 301 1
+384 909 -76
+384 910 170
+385 214 1
+385 494 -1
+385 909 -169
+385 910 92
+386 190 2
+386 644 -1
+386 889 -1
+387 264 2
+387 358 -1
+387 381 -1
+388 210 1
+388 702 -1
+388 909 -25
+388 910 186
+389 10 -1
+389 691 -1
+389 861 2
+390 18 -1
+390 426 2
+390 590 -1
+391 885 1
+391 909 17230
+391 910 14020
+392 16 2
+392 463 -1
+392 551 -1
+393 127 -1
+393 394 -1
+393 832 2
+394 143 -1
+394 464 1
+394 909 -213
+394 910 -30
+395 22 2
+395 242 -1
+395 781 -1
+396 25 -1
+396 98 -1
+396 748 2
+397 253 -1
+397 287 -1
+397 506 2
+398 71 -1
+398 387 -1
+398 666 2
+399 206 1
+399 909 11076
+399 910 19810
+400 85 -1
+400 466 2
+400 863 -1
+401 176 2
+401 248 -1
+401 424 -1
+402 305 1
+402 332 -1
+402 909 -281
+402 910 -39
+403 554 1
+403 610 -1
+403 909 -100
+403 910 395
+404 79 -1
+404 727 2
+404 895 -1
+405 46 1
+405 909 17703
+405 910 13413
+406 213 2
+406 263 -1
+406 516 -1
+407 346 -1
+407 614 2
+407 902 -1
+408 544 1
+408 843 -1
+408 909 285
+408 910 101
+409 616 1
+409 627 -1
+409 909 153
+409 910 -173
+410 337 -1
+410 857 1
+410 909 24
+410 910 199
+411 285 -1
+411 353 2
+411 553 -1
+412 324 2
+412 421 -1
+412 880 -1
+413 183 -1
+413 365 1
+413 909 -82
+413 910 -27
+414 40 2
+414 403 -1
+414 694 -1
+415 24 -1
+415 96 2
+415 517 -1
+416 463 -1
+416 499 2
+416 551 -1
+417 442 -1
+417 559 1
+417 909 214
+417 910 80
+418 578 -1
+418 608 2
+418 693 -1
+419 226 1
+419 667 -1
+419 909 -77
+419 910 -80
+420 390 -1
+420 757 2
+420 799 -1
+421 143 1
+421 419 -1
+421 909 113
+421 910 63
+422 450 -1
+422 518 1
+422 909 142
+422 910 388
+423 542 -1
+423 771 1
+423 909 38
+423 910 -204
+424 245 -1
+424 557 1
+424 909 -132
+424 910 -67
+425 134 1
+425 513 -1
+425 909 -321
+425 910 18
+426 182 1
+426 478 -1
+426 909 65
+426 910 -146
+427 471 1
+427 485 -1
+427 909 165
+427 910 268
+428 325 -1
+428 381 1
+428 909 -248
+428 910 -153
+429 220 1
+429 493 -1
+429 909 140
+429 910 71
+430 343 1
+430 807 -1
+430 909 -44
+430 910 -252
+431 552 2
+431 605 -1
+431 851 -1
+432 126 2
+432 181 -1
+432 638 -1
+433 43 -1
+433 319 1
+433 909 -206
+433 910 -119
+434 782 -1
+434 881 1
+434 909 135
+434 910 292
+435 393 -1
+435 602 1
+435 909 -24
+435 910 -82
+436 192 -1
+436 742 1
+436 909 146
+436 910 129
+437 75 -1
+437 534 2
+437 785 -1
+438 284 1
+438 566 -1
+438 909 243
+438 910 -285
+439 437 1
+439 893 -1
+439 909 64
+439 910 -140
+440 577 -1
+440 732 1
+440 909 -109
+440 910 -319
+441 408 -1
+441 886 2
+441 887 -1
+442 613 -1
+442 709 1
+442 909 13
+442 910 63
+443 150 1
+443 266 -1
+443 909 -134
+443 910 55
+444 550 1
+444 840 -1
+444 909 -75
+444 910 -111
+445 372 1
+445 909 17451
+445 910 12984
+446 152 1
+446 262 -1
+446 909 131
+446 910 90
+447 357 -1
+447 477 2
+447 893 -1
+448 235 -1
+448 383 2
+448 472 -1
+449 285 1
+449 909 10777
+449 910 19874
+450 595 1
+450 690 -1
+450 909 -80
+450 910 -130
+451 164 2
+451 468 -1
+451 571 -1
+452 600 -1
+452 680 1
+452 909 131
+452 910 -148
+453 491 2
+453 545 -1
+453 675 -1
+454 40 -1
+454 252 -1
+454 822 2
+455 39 1
+455 828 -1
+455 909 -144
+455 910 148
+456 441 1
+456 501 -1
+456 909 -220
+456 910 -50
+457 18 -1
+457 103 1
+457 909 43
+457 910 -99
+458 570 1
+458 664 -1
+458 909 -99
+458 910 299
+459 339 -1
+459 742 -1
+459 854 2
+460 27 -1
+460 507 -1
+460 538 2
+461 92 -1
+461 589 1
+461 909 -249
+461 910 137
+462 141 -1
+462 302 -1
+462 549 2
+463 159 -1
+463 691 -1
+463 908 2
+464 561 1
+464 583 -1
+464 909 -219
+464 910 131
+465 31 -1
+465 50 2
+465 653 -1
+466 314 -1
+466 501 -1
+466 817 2
+467 855 1
+467 891 -1
+467 909 186
+467 910 187
+468 121 -1
+468 695 -1
+468 726 2
+469 249 -1
+469 846 1
+469 909 -28
+469 910 201
+470 113 1
+470 909 18366
+470 910 14211
+471 745 1
+471 909 17063
+471 910 13810
+472 242 1
+472 801 -1
+472 909 -223
+472 910 -1
+473 81 -1
+473 478 2
+473 863 -1
+474 313 -1
+474 452 -1
+474 454 2
+475 8 -1
+475 34 -1
+475 547 2
+476 434 1
+476 699 -1
+476 909 88
+476 910 445
+477 459 -1
+477 545 2
+477 862 -1
+478 814 1
+478 909 18559
+478 910 14507
+479 475 1
+479 753 -1
+479 909 155
+479 910 -403
+480 78 1
+480 746 -1
+480 909 -252
+480 910 -25
+481 197 -1
+481 300 -1
+481 602 2
+482 718 -1
+482 726 2
+482 756 -1
+483 324 -1
+483 615 2
+483 673 -1
+484 156 1
+484 623 -1
+484 909 -88
+484 910 -445
+485 609 1
+485 909 10059
+485 910 19107
+486 180 1
+486 372 -1
+486 909 -18
+486 910 223
+487 260 -1
+487 390 2
+487 473 -1
+488 254 -1
+488 778 1
+488 909 225
+488 910 114
+489 108 1
+489 692 -1
+489 909 133
+489 910 -93
+490 54 -1
+490 439 2
+490 711 -1
+491 12 1
+491 909 8749
+491 910 19943
+492 27 -1
+492 423 2
+492 507 -1
+493 78 -1
+493 122 -1
+493 734 2
+494 249 -1
+494 264 1
+494 909 -28
+494 910 201
+495 201 -1
+495 905 1
+495 909 42
+495 910 181
+496 447 1
+496 909 17657
+496 910 13556
+497 54 -1
+497 387 1
+497 909 278
+497 910 -118
+498 89 2
+498 476 -1
+498 837 -1
+499 852 2
+499 876 -1
+499 879 -1
+500 273 1
+500 647 -1
+500 909 -53
+500 910 -203
+501 488 -1
+501 701 2
+501 754 -1
+502 259 1
+502 909 11144
+502 910 19949
+503 209 1
+503 909 17937
+503 910 12830
+504 448 1
+504 909 10860
+504 910 19931
+505 146 1
+505 474 -1
+505 909 158
+505 910 9
+506 720 -1
+506 898 1
+506 909 -47
+506 910 -5
+507 327 1
+507 698 -1
+507 909 134
+507 910 377
+508 221 -1
+508 611 2
+508 634 -1
+509 505 1
+509 772 -1
+509 909 269
+509 910 274
+510 47 -1
+510 398 -1
+510 423 2
+511 357 -1
+511 896 1
+511 909 96
+511 910 297
+512 755 1
+512 909 10073
+512 910 20440
+513 4 -1
+513 650 -1
+513 669 2
+514 833 1
+514 909 17320
+514 910 13889
+515 153 -1
+515 338 1
+515 909 -49
+515 910 -321
+516 624 -1
+516 713 -1
+516 728 2
+517 186 -1
+517 600 2
+517 894 -1
+518 142 -1
+518 411 2
+518 828 -1
+519 76 1
+519 749 -1
+519 909 71
+519 910 -72
+520 86 -1
+520 122 1
+520 909 148
+520 910 2
+521 119 1
+521 645 -1
+521 909 -61
+521 910 -255
+522 311 -1
+522 330 -1
+522 803 2
+523 93 -1
+523 116 -1
+523 709 2
+524 211 -1
+524 473 1
+524 909 -353
+524 910 -7
+525 192 1
+525 909 17236
+525 910 13996
+526 410 1
+526 909 18109
+526 910 13197
+527 782 1
+527 909 17319
+527 910 14141
+528 28 2
+528 68 -1
+528 114 -1
+529 486 -1
+529 526 -1
+529 743 2
+530 276 -1
+530 502 2
+530 676 -1
+531 414 -1
+531 511 1
+531 909 -36
+531 910 -133
+532 729 1
+532 909 9363
+532 910 18429
+533 183 2
+533 292 -1
+533 431 -1
+534 198 2
+534 418 -1
+534 845 -1
+535 727 2
+535 817 -1
+535 895 -1
+536 464 1
+536 759 -1
+536 909 -213
+536 910 -30
+537 705 1
+537 723 -1
+537 909 -198
+537 910 -3
+538 703 1
+538 856 -1
+538 909 -152
+538 910 133
+539 692 1
+539 909 17674
+539 910 15028
+540 281 1
+540 909 16910
+540 910 13029
+541 7 -1
+541 237 -1
+541 453 2
+542 887 1
+542 909 18177
+542 910 13942
+543 310 1
+543 909 8431
+543 910 19211
+544 189 1
+544 909 17686
+544 910 13653
+545 625 -1
+545 627 -1
+545 754 2
+546 139 -1
+546 786 1
+546 909 -283
+546 910 46
+547 64 2
+547 312 -1
+547 480 -1
+548 112 1
+548 303 -1
+548 909 -202
+548 910 159
+549 286 1
+549 909 9796
+549 910 19320
+550 60 1
+550 909 17600
+550 910 13709
+551 255 -1
+551 580 -1
+551 769 2
+552 169 1
+552 456 -1
+552 909 52
+552 910 -279
+553 243 -1
+553 368 -1
+553 661 2
+554 167 1
+554 341 -1
+554 909 29
+554 910 112
+555 859 1
+555 909 17527
+555 910 13141
+556 74 -1
+556 789 1
+556 909 -109
+556 910 140
+557 105 -1
+557 123 -1
+557 293 2
+558 717 1
+558 909 11177
+558 910 20593
+559 571 1
+559 909 10217
+559 910 20006
+560 216 1
+560 323 -1
+560 909 127
+560 910 -17
+561 61 -1
+561 621 -1
+561 892 2
+562 598 1
+562 790 -1
+562 909 -197
+562 910 -113
+563 246 1
+563 527 -1
+563 909 -222
+563 910 285
+564 309 1
+564 438 -1
+564 909 152
+564 910 -12
+565 184 1
+565 909 11476
+565 910 20157
+566 301 1
+566 534 -1
+566 909 -76
+566 910 170
+567 221 1
+567 665 -1
+567 909 -118
+567 910 -365
+568 197 -1
+568 608 2
+568 693 -1
+569 647 1
+569 808 -1
+569 909 -147
+569 910 356
+570 251 1
+570 628 -1
+570 909 110
+570 910 105
+571 679 1
+571 767 -1
+571 909 -164
+571 910 -289
+572 345 -1
+572 711 1
+572 909 155
+572 910 -255
+573 199 -1
+573 901 1
+573 909 87
+573 910 -77
+574 37 -1
+574 638 2
+574 883 -1
+575 400 -1
+575 594 1
+575 909 45
+575 910 114
+576 667 1
+576 909 17432
+576 910 14002
+577 131 -1
+577 136 1
+577 909 -17
+577 910 -257
+578 288 -1
+578 417 -1
+578 640 2
+579 140 -1
+579 392 2
+579 763 -1
+580 569 1
+580 909 8798
+580 910 19195
+581 584 1
+581 909 9878
+581 910 19708
+582 735 1
+582 752 -1
+582 909 314
+582 910 -278
+583 187 -1
+583 791 1
+583 909 24
+583 910 -13
+584 36 2
+584 202 -1
+584 465 -1
+585 53 -1
+585 539 1
+585 909 72
+585 910 176
+586 125 1
+586 533 -1
+586 909 109
+586 910 319
+587 584 -1
+587 605 1
+587 909 -45
+587 910 74
+588 558 -1
+588 657 1
+588 909 -70
+588 910 5
+589 272 -1
+589 539 1
+589 909 72
+589 910 176
+590 773 1
+590 909 9899
+590 910 19505
+591 535 1
+591 909 17555
+591 910 14463
+592 145 1
+592 716 -1
+592 909 -82
+592 910 152
+593 295 -1
+593 315 -1
+593 325 2
+594 196 2
+594 224 -1
+594 363 -1
+595 648 -1
+595 689 2
+595 889 -1
+596 84 1
+596 591 -1
+596 909 -285
+596 910 -101
+597 683 1
+597 909 10166
+597 910 20508
+598 696 -1
+598 830 2
+598 860 -1
+599 277 1
+599 398 -1
+599 909 30
+599 910 -305
+600 290 1
+600 521 -1
+600 909 8
+600 910 51
+601 458 -1
+601 585 1
+601 909 33
+601 910 362
+602 130 2
+602 451 -1
+602 586 -1
+603 235 1
+603 414 -1
+603 909 -36
+603 910 -133
+604 59 1
+604 556 -1
+604 909 154
+604 910 -152
+605 722 -1
+605 897 1
+605 909 24
+605 910 -248
+606 156 -1
+606 566 2
+606 699 -1
+607 518 1
+607 909 9707
+607 910 20204
+608 605 1
+608 875 -1
+608 909 -30
+608 910 -207
+609 99 2
+609 292 -1
+609 431 -1
+610 388 1
+610 909 9373
+610 910 20702
+611 178 -1
+611 809 1
+611 909 107
+611 910 -60
+612 85 2
+612 137 -1
+612 310 -1
+613 174 -1
+613 238 1
+613 909 -91
+613 910 395
+614 562 1
+614 669 -1
+614 909 -206
+614 910 -142
+615 65 2
+615 437 -1
+615 816 -1
+616 200 2
+616 202 -1
+616 760 -1
+617 338 -1
+617 361 1
+617 909 292
+617 910 330
+618 284 1
+618 768 -1
+618 909 243
+618 910 -285
+619 160 -1
+619 397 2
+619 532 -1
+620 519 1
+620 652 -1
+620 909 -241
+620 910 24
+621 88 -1
+621 653 1
+621 909 291
+621 910 178
+622 24 -1
+622 505 2
+622 517 -1
+623 17 -1
+623 152 -1
+623 337 2
+624 556 -1
+624 719 2
+624 906 -1
+625 73 -1
+625 77 -1
+625 234 2
+626 587 1
+626 909 17661
+626 910 13417
+627 93 -1
+627 116 -1
+627 755 2
+628 153 2
+628 240 -1
+628 319 -1
+629 671 1
+629 892 -1
+629 909 -19
+629 910 -64
+630 607 2
+630 834 -1
+630 864 -1
+631 71 -1
+631 711 1
+631 909 -278
+631 910 118
+632 555 2
+632 674 -1
+632 854 -1
+633 379 -1
+633 557 1
+633 909 -132
+633 910 -67
+634 738 -1
+634 740 2
+634 804 -1
+635 432 -1
+635 588 1
+635 909 114
+635 910 -189
+636 209 -1
+636 531 1
+636 909 -372
+636 910 230
+637 2 2
+637 221 -1
+637 634 -1
+638 347 -1
+638 569 2
+638 762 -1
+639 88 -1
+639 612 -1
+639 792 2
+640 65 -1
+640 525 2
+640 741 -1
+641 124 -1
+641 155 -1
+641 385 2
+642 103 -1
+642 138 -1
+642 601 2
+643 470 -1
+643 564 2
+643 775 -1
+644 58 -1
+644 274 2
+644 684 -1
+645 489 -1
+645 804 1
+645 909 -79
+645 910 -78
+646 164 2
+646 468 -1
+646 595 -1
+647 309 1
+647 717 -1
+647 909 152
+647 910 -12
+648 299 -1
+648 526 1
+648 909 -154
+648 910 -68
+649 806 1
+649 909 17487
+649 910 13654
+650 140 -1
+650 627 2
+650 763 -1
+651 29 -1
+651 109 -1
+651 426 2
+652 87 -1
+652 321 -1
+652 678 2
+653 207 -1
+653 278 2
+653 903 -1
+654 271 1
+654 540 -1
+654 909 -169
+654 910 -261
+655 175 -1
+655 280 2
+655 407 -1
+656 724 1
+656 909 9431
+656 910 20155
+657 248 -1
+657 364 2
+657 424 -1
+658 444 -1
+658 672 2
+658 682 -1
+659 266 -1
+659 846 1
+659 909 -134
+659 910 55
+660 120 -1
+660 181 2
+660 685 -1
+661 79 -1
+661 194 2
+661 308 -1
+662 257 2
+662 434 -1
+662 623 -1
+663 355 -1
+663 656 1
+663 909 -185
+663 910 133
+664 180 -1
+664 366 2
+664 859 -1
+665 218 -1
+665 294 1
+665 909 -105
+665 910 6
+666 527 1
+666 909 17766
+666 910 13931
+667 244 1
+667 909 9101
+667 910 18967
+668 38 1
+668 78 -1
+668 909 -148
+668 910 -2
+669 160 -1
+669 289 2
+669 532 -1
+670 412 -1
+670 587 -1
+670 808 2
+671 104 -1
+671 380 1
+671 909 -1
+671 910 43
+672 541 -1
+672 870 1
+672 909 14
+672 910 140
+673 406 -1
+673 529 2
+673 870 -1
+674 112 -1
+674 236 2
+674 630 -1
+675 369 -1
+675 490 2
+675 884 -1
+676 795 1
+676 909 10072
+676 910 19245
+677 233 -1
+677 326 1
+677 909 -361
+677 910 286
+678 194 -1
+678 629 2
+678 756 -1
+679 333 -1
+679 497 -1
+679 633 2
+680 296 1
+680 455 -1
+680 909 -76
+680 910 386
+681 523 2
+681 739 -1
+681 867 -1
+682 596 1
+682 780 -1
+682 909 205
+682 910 -122
+683 402 1
+683 436 -1
+683 909 -44
+683 910 -189
+684 685 1
+684 789 -1
+684 909 -39
+684 910 -138
+685 142 -1
+685 166 2
+685 828 -1
+686 222 -1
+686 659 1
+686 909 159
+686 910 113
+687 135 -1
+687 815 1
+687 909 -271
+687 910 -170
+688 136 1
+688 348 -1
+688 909 -17
+688 910 -257
+689 520 -1
+689 793 2
+689 888 -1
+690 168 1
+690 655 -1
+690 909 -55
+690 910 -108
+691 327 1
+691 661 -1
+691 909 134
+691 910 377
+692 55 -1
+692 253 1
+692 909 -77
+692 910 -208
+693 179 1
+693 909 10099
+693 910 20047
+694 102 1
+694 540 -1
+694 909 -72
+694 910 -303
+695 586 1
+695 909 10194
+695 910 20271
+696 380 1
+696 610 -1
+696 909 -100
+696 910 395
+697 14 -1
+697 467 1
+697 909 201
+697 910 67
+698 256 -1
+698 810 1
+698 909 133
+698 910 172
+699 576 -1
+699 842 1
+699 909 -187
+699 910 -20
+700 546 -1
+700 662 1
+700 909 249
+700 910 -137
+701 130 2
+701 283 -1
+701 451 -1
+702 469 -1
+702 839 1
+702 909 -186
+702 910 -187
+703 100 -1
+703 214 1
+703 909 -35
+703 910 36
+704 213 2
+704 263 -1
+704 873 -1
+705 741 -1
+705 852 2
+705 876 -1
+706 636 -1
+706 736 1
+706 909 213
+706 910 -28
+707 208 2
+707 844 -1
+707 857 -1
+708 58 -1
+708 560 2
+708 684 -1
+709 212 -1
+709 651 1
+709 909 -82
+709 910 157
+710 41 -1
+710 470 2
+710 496 -1
+711 880 1
+711 909 17664
+711 910 13952
+712 757 2
+712 799 -1
+712 861 -1
+713 22 -1
+713 609 1
+713 909 206
+713 910 -216
+714 329 2
+714 371 -1
+714 712 -1
+715 185 1
+715 909 9629
+715 910 20587
+716 167 -1
+716 603 -1
+716 825 2
+717 356 -1
+717 841 1
+717 909 -3
+717 910 -114
+718 422 -1
+718 624 2
+718 907 -1
+719 195 1
+719 909 9642
+719 910 20401
+720 611 -1
+720 816 1
+720 909 -52
+720 910 6
+721 217 -1
+721 781 1
+721 909 73
+721 910 81
+722 77 -1
+722 234 2
+722 374 -1
+723 530 1
+723 688 -1
+723 909 -224
+723 910 227
+724 478 -1
+724 585 1
+724 909 65
+724 910 -146
+725 258 2
+725 651 -1
+725 822 -1
+726 87 2
+726 127 -1
+726 394 -1
+727 33 -1
+727 703 1
+727 909 -152
+727 910 133
+728 157 -1
+728 280 2
+728 407 -1
+729 17 1
+729 389 -1
+729 909 205
+729 910 30
+730 12 2
+730 352 -1
+730 679 -1
+731 242 -1
+731 871 1
+731 909 -73
+731 910 -81
+732 567 -1
+732 752 -1
+732 852 2
+733 67 1
+733 504 -1
+733 909 -207
+733 910 98
+734 9 -1
+734 461 1
+734 909 406
+734 910 412
+735 82 -1
+735 304 -1
+735 847 2
+736 406 -1
+736 725 1
+736 909 -14
+736 910 -140
+737 105 -1
+737 123 -1
+737 750 2
+738 42 -1
+738 747 2
+738 898 -1
+739 6 -1
+739 631 1
+739 909 130
+739 910 -271
+740 166 1
+740 223 -1
+740 909 103
+740 910 -68
+741 13 -1
+741 20 1
+741 909 130
+741 910 -33
+742 385 1
+742 637 -1
+742 909 148
+742 910 35
+743 348 -1
+743 721 1
+743 909 -193
+743 910 329
+744 364 1
+744 909 10212
+744 910 19395
+745 290 -1
+745 697 1
+745 909 41
+745 910 -176
+746 128 -1
+746 460 -1
+746 754 2
+747 409 -1
+747 515 2
+747 850 -1
+748 133 -1
+748 173 1
+748 909 -16
+748 910 234
+749 191 2
+749 494 -1
+749 821 -1
+750 26 -1
+750 225 2
+750 687 -1
+751 270 -1
+751 841 1
+751 909 -3
+751 910 -114
+752 148 -1
+752 219 -1
+752 724 2
+753 42 2
+753 117 -1
+753 344 -1
+754 787 1
+754 909 17096
+754 910 13415
+755 6 -1
+755 360 2
+755 510 -1
+756 673 1
+756 909 17716
+756 910 13573
+757 84 -1
+757 265 2
+757 843 -1
+758 94 -1
+758 512 1
+758 909 441
+758 910 73
+759 349 1
+759 751 -1
+759 909 -147
+759 910 -88
+760 30 2
+760 704 -1
+760 800 -1
+761 289 2
+761 425 -1
+761 777 -1
+762 395 -1
+762 416 -1
+762 511 2
+763 287 -1
+763 874 1
+763 909 77
+763 910 208
+764 66 2
+764 241 -1
+764 349 -1
+765 641 1
+765 909 10927
+765 910 19599
+766 76 2
+766 297 -1
+766 316 -1
+767 46 -1
+767 267 1
+767 909 -110
+767 910 155
+768 57 2
+768 121 -1
+768 695 -1
+769 146 1
+769 909 9560
+769 910 19481
+770 94 -1
+770 788 1
+770 909 -14
+770 910 -307
+771 126 -1
+771 575 1
+771 909 -354
+771 910 324
+772 508 -1
+772 614 2
+772 902 -1
+773 147 -1
+773 702 1
+773 909 2
+773 910 53
+774 606 2
+774 645 -1
+774 802 -1
+775 147 1
+775 639 -1
+775 909 62
+775 910 -146
+776 137 -1
+776 244 -1
+776 698 2
+777 279 1
+777 907 -1
+777 909 -32
+777 910 -148
+778 334 -1
+778 573 1
+778 909 122
+778 910 299
+779 477 -1
+779 810 1
+779 909 133
+779 910 172
+780 350 1
+780 418 -1
+780 909 150
+780 910 -134
+781 3 1
+781 275 -1
+781 909 72
+781 910 181
+782 802 1
+782 829 -1
+782 909 61
+782 910 255
+783 378 -1
+783 823 1
+783 909 146
+783 910 287
+784 683 -1
+784 697 1
+784 909 41
+784 910 -176
+785 593 1
+785 909 10710
+785 910 19997
+786 15 2
+786 317 -1
+786 624 -1
+787 515 -1
+787 525 1
+787 909 -215
+787 910 -134
+788 219 1
+788 503 -1
+788 909 -182
+788 910 -342
+789 320 -1
+789 545 2
+789 735 -1
+790 6 -1
+790 425 2
+790 510 -1
+791 80 -1
+791 83 2
+791 705 -1
+792 184 1
+792 865 -1
+792 909 75
+792 910 -339
+793 722 1
+793 909 9502
+793 910 19093
+794 291 1
+794 909 10130
+794 910 20953
+795 193 1
+795 196 -1
+795 909 -389
+795 910 300
+796 151 -1
+796 397 2
+796 795 -1
+797 351 -1
+797 500 2
+797 514 -1
+798 226 -1
+798 267 -1
+798 496 2
+799 21 -1
+799 296 1
+799 909 -76
+799 910 386
+800 214 -1
+800 429 2
+800 583 -1
+801 23 1
+801 261 -1
+801 909 299
+801 910 -8
+802 148 -1
+802 219 -1
+802 375 2
+803 170 -1
+803 648 1
+803 909 393
+803 910 155
+804 5 -1
+804 239 1
+804 909 258
+804 910 -3

@@ -1,0 +1,56 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PythonExecutable Condition="'$(PythonExecutable)' == ''">python3</PythonExecutable>
+  </PropertyGroup>
+
+  <UsingTask TaskName="day07.FindShovelTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory"  />
+  <UsingTask TaskName="day07.ReduceTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory"  />
+  <UsingTask TaskName="day07.GraphvizGraphTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="day07.BuildMatrixTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+
+  <Target Name="RunTestInput" DependsOnTargets="Build">
+    <ReadLinesFromFile File="$(MSBuildProjectDirectory)/test_input.txt">
+    <Output TaskParameter="Lines" ItemName="_Instructions" />
+  </ReadLinesFromFile>
+    <day07.FindShovelTask Instructions="@(_Instructions)" Start="SHOVEL" />
+  </Target>
+
+  <Target Name="RunInput" DependsOnTargets="Build">
+    <ReadLinesFromFile File="$(MSBuildProjectDirectory)/input.txt">
+    <Output TaskParameter="Lines" ItemName="_Instructions" />
+  </ReadLinesFromFile>
+
+    <day07.FindShovelTask Instructions="@(_Instructions)" Start="SHOVEL" />
+    <day07.ReduceTask Instructions="@(_Instructions)">
+      <Output TaskParameter="ReducedInstructions" ItemName="ReducedInstructions" />
+    </day07.ReduceTask>
+
+    <WriteLinesToFile File="$(MSBuildProjectDirectory)/reduced_input.txt" Lines="@(ReducedInstructions)" Overwrite="true" />
+    <MakeDir Directories="$(MSBuildProjectDirectory)/$(IntermediateOutputPath)" />
+    <day07.BuildMatrixTask Instructions="@(_Instructions)" OutputFile="$(MSBuildProjectDirectory)/$(IntermediateOutputPath)day07-matrix.json" />
+    <Exec Command="&quot;$(PythonExecutable)&quot; &quot;$(MSBuildProjectDirectory)/solve.py&quot; &quot;$(MSBuildProjectDirectory)/$(IntermediateOutputPath)day07-matrix.json&quot;" />
+  </Target>
+
+  <Target Name="GenerateReducedGraph" DependsOnTargets="Build">
+    <day07.GraphvizGraphTask
+        InputFile="$(MSBuildProjectDirectory)/reduced_input.txt"
+        OutputFile="$(MSBuildProjectDirectory)/reduced_input.dependencies.dot" />
+  </Target>
+
+  <Target Name="GenerateXGraphs" DependsOnTargets="Build">
+    <day07.GraphvizGraphTask
+        InputFile="$(MSBuildProjectDirectory)/reduced_input.txt"
+        OutputFile="$(MSBuildProjectDirectory)/reduced_input.X.dependencies.dot"
+        Root="X" />
+    <day07.GraphvizGraphTask
+        InputFile="$(MSBuildProjectDirectory)/reduced_input.txt"
+        OutputFile="$(MSBuildProjectDirectory)/reduced_input.X.connected.dot"
+        Root="X"
+        IncludeDependents="true" />
+  </Target>
+
+</Project>

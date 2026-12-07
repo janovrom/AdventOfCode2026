@@ -61,3 +61,8 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Hide input files for graph generation
+**/reduced_input.txt
+**/reduced_input.*.dot
+**/input.*.dot

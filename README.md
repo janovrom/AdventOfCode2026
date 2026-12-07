@@ -40,3 +40,11 @@ Ok, so the current structure didn't work for me. Having issues with build, havin
 ## Day 06
 Inspect your input and test input, realize, it's just a graphviz solution. Experiment with fdp, nop, circo, and arrive to neato to plot the image. Solution is then navigating in the image:
 ![day06-solution](./day06/graphviz.png)
+
+## Day 07
+
+I was happy when part 1 worked like charm. Then part 2 came and there is no solution for X. I've checked the input, but X can't be resolved. I was thinking maybe there is something that can be seen from the graph. Got AI to generate graphs and there you could see that you have wonderful tree for `shovel` but nothing for `x`. Only unresolvable leaves. I've implemented the reducing thinking maybe iteratively you could get it. But no, graph was simplified but still insane. 
+
+![neato-graph-for-input](./day07/graphviz-input.png)
+
+That got me thinking along the lines of ILP and matrices -> it's just set of equations for Gaussian. I am not implementing that (wouldn't even know how), so NumPy to the rescue with data transformation. I am just happy to figure out what is the solution.
