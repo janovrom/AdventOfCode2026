@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using Microsoft.Build.Framework;
@@ -24,18 +25,24 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
 
         var mazes = LoadMazes(FilePath);
         long mul = 1;
+        int mazeIndex = 0;
         foreach (var maze in mazes)
         {
-            long distance = FloodFill(maze);
+            long start = Stopwatch.GetTimestamp();
+            long distance = FloodFill(maze, mazeIndex);
+            Log.LogMessage(MessageImportance.High,
+                $"[Maze {mazeIndex}] {maze.Grid.GetLength(0)}x{maze.Grid.GetLength(1)}, {maze.Robots.Length} robots, total time: {Stopwatch.GetElapsedTime(start).TotalMilliseconds:F1} ms");
             mul *= distance;
+            mazeIndex++;
         }
 
         Log.LogMessage(MessageImportance.High, $"Product of all distances: {mul}");
         return true;
     }
 
-    private long FloodFill(Maze maze)
+    private long FloodFill(Maze maze, int mazeIndex)
     {
+        long distanceFillStart = Stopwatch.GetTimestamp();
         // For all robots at the same time, we broadcast instructions
         // Flood fill for all robots but start from ends instead
         int index = 0;
@@ -79,7 +86,8 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
             index++;
         }
 
-        
+        Log.LogMessage(MessageImportance.High,
+            $"[Maze {mazeIndex}] distance flood fill: {Stopwatch.GetElapsedTime(distanceFillStart).TotalMilliseconds:F1} ms");
 
         // We BFS
         // Rules
@@ -103,14 +111,53 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
         PriorityQueue<State, int> q = new PriorityQueue<State, int>();
         // If we were in state but with lower distance, we can skip it
         Dictionary<State, int> visited = new(new DictionarStateComparer());
-        q.Enqueue(state, RankState(state, distances) + state.Instructions);
+        q.Enqueue(state, RankState(state, distances));
 
         long bestScore = long.MaxValue;
+
+        // Search timing, accumulated in Stopwatch ticks per phase
+        long searchStart = Stopwatch.GetTimestamp();
+        long lastReport = searchStart;
+        long dequeueTicks = 0, endCheckTicks = 0, movesTicks = 0, visitedTicks = 0, enqueueTicks = 0;
+        long iterations = 0, generated = 0, skipped = 0, rejected = 0, enqueued = 0, maxQueue = 0;
+
+        void Report(string label)
+        {
+            double Ms(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
+            Log.LogMessage(MessageImportance.High,
+                $"[Maze {mazeIndex}] {label} elapsed={Stopwatch.GetElapsedTime(searchStart).TotalMilliseconds:F0} ms, " +
+                $"iterations={iterations}, generated={generated}, enqueued={enqueued}, skipped(visited)={skipped}, rejected(bestScore)={rejected}, " +
+                $"queue={q.Count}, maxQueue={maxQueue}, visited={visited.Count}, bestScore={(bestScore == long.MaxValue ? -1 : bestScore)} | " +
+                $"dequeue={Ms(dequeueTicks):F0} ms, endCheck={Ms(endCheckTicks):F0} ms, possibleMoves={Ms(movesTicks):F0} ms, " +
+                $"visitedLookup={Ms(visitedTicks):F0} ms, rank+enqueue={Ms(enqueueTicks):F0} ms");
+        }
+
+        try
+        {
         while (q.Count > 0)
         {
             token.ThrowIfCancellationRequested();
 
+            iterations++;
+            long t0 = Stopwatch.GetTimestamp();
+            if (q.Count > maxQueue)
+                maxQueue = q.Count;
+            if (t0 - lastReport >= Stopwatch.Frequency * 5)
+            {
+                lastReport = t0;
+                Report("progress");
+            }
+
             var currentState = q.Dequeue();
+            long t1 = Stopwatch.GetTimestamp();
+            dequeueTicks += t1 - t0;
+
+            // Stopping condition: best score is better than or equal to the current state's instructions
+            if (bestScore <= currentState.Instructions + LowerBound(currentState, distances))
+            {
+                rejected++;
+                continue;
+            }
 
             // Stopping condition: if all robots are on the ends
             bool allOnEnds = true;
@@ -125,6 +172,9 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
                 }
             }
 
+            long t2 = Stopwatch.GetTimestamp();
+            endCheckTicks += t2 - t1;
+
             if (allOnEnds)
             {
                 totalDistance = (long)currentState.Instructions;
@@ -134,25 +184,63 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
 
             // Process the current state and generate new states based on possible moves
             var nextStates = PossibleMoves(currentState, maze);
+            long t3 = Stopwatch.GetTimestamp();
+            movesTicks += t3 - t2;
+            generated += nextStates.Count;
             // Rank the next states based on the distances from the ends
-            // nextStates.Sort((a, b) => RankState(a, distances).CompareTo(RankState(b, distances)));
+            nextStates.Sort((a, b) => RankState(a, distances).CompareTo(RankState(b, distances)));
             foreach (var nextState in nextStates)
             {
-                if (visited.TryGetValue(nextState, out int prevDistance) && prevDistance <= nextState.Instructions)
+                // Reject states that can't beat the best score even in the ideal case
+                if (bestScore <= nextState.Instructions + LowerBound(nextState, distances))
+                {
+                    rejected++;
                     continue;
+                }
+
+                long v0 = Stopwatch.GetTimestamp();
+                if (visited.TryGetValue(nextState, out int prevDistance) && prevDistance <= nextState.Instructions)
+                {
+                    skipped++;
+                    visitedTicks += Stopwatch.GetTimestamp() - v0;
+                    continue;
+                }
                 visited[nextState] = nextState.Instructions;
-                q.Enqueue(nextState, RankState(nextState, distances) + nextState.Instructions);
+                long v1 = Stopwatch.GetTimestamp();
+                visitedTicks += v1 - v0;
+                q.Enqueue(nextState, RankState(nextState, distances));
+                enqueued++;
+                enqueueTicks += Stopwatch.GetTimestamp() - v1;
             }
+        }
+        }
+        finally
+        {
+            Report(token.IsCancellationRequested ? "cancelled" : "search done");
         }
 
         Log.LogMessage(MessageImportance.High, $"Total distance for all ends: {totalDistance}");
         return totalDistance;
     }
 
+    // Admissible bound: every move shifts a robot by at most one cell,
+    // so at least as many moves are needed as the farthest robot's distance to an end
+    private static int LowerBound(State state, int[,] distances)
+    {
+        int max = 0;
+        for (int i = 0; i < state.Positions.Length / 2; i++)
+        {
+            int d = distances[state.Positions[i * 2], state.Positions[i * 2 + 1]];
+            if (d > max)
+                max = d;
+        }
+        return max;
+    }
+
     private static int RankState(State state, int[,] distances)
     {
         // Better ranking: sum of distances for all robots to the nearest end
-        int totalDistance = 0;
+        int totalDistance = 1;
         for (int i = 0; i < state.Positions.Length / 2; i++)
         {
             int x = state.Positions[i * 2];
@@ -160,7 +248,7 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
             if (x >= 0 && x < distances.GetLength(0) && y >= 0 && y < distances.GetLength(1))
                 totalDistance += distances[x, y];
         }
-        return totalDistance;
+        return totalDistance * state.Instructions + LowerBound(state, distances);
     }
 
     private static List<State> PossibleMoves(State state, Maze maze)
