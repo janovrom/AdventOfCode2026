@@ -62,7 +62,12 @@ CodeCoverage/
 TestResult.xml
 nunit-*.xml
 
-# Hide input files for graph generation
+# Hide input files for graph and intermediate generation
 **/reduced_input.txt
 **/reduced_input.*.dot
 **/input.*.dot
+**/input.*.txt
+
+# Hide research folders and files
+cpsat_check/
+**/research/

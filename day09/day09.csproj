@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <UsingTask TaskName="day09.EvaluatePcbTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="day09.EvaluatePcbFullyTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="day09.ValidatePcbTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+
+  <Target Name="RunTestInput" DependsOnTargets="Build">
+    <day09.EvaluatePcbTask InputFile="test_input_1.txt" />
+    <day09.EvaluatePcbTask InputFile="test_input_2.txt" />
+    <day09.EvaluatePcbFullyTask InputFile="test_input_1.txt" />
+    <day09.EvaluatePcbFullyTask InputFile="test_input_2.txt" />
+  </Target>
+
+  <Target Name="RunInput" DependsOnTargets="Build">
+    <day09.EvaluatePcbTask InputFile="input.txt" OutputFile="input.intermediate.txt" />
+    <day09.EvaluatePcbFullyTask InputFile="input.txt" />
+  </Target>
+
+  <Target Name="ValidateIntermediateInput" DependsOnTargets="Build">
+    <day09.ValidatePcbTask InputFile="input.manual.txt" />
+  </Target>
+
+</Project>

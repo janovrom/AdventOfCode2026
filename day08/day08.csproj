@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <UsingTask TaskName="day08.HashTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="day08.HashTask2" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+
+  <Target Name="RunTestInput">
+    <day08.HashTask FilePath="test_input.txt" OutputStepsLog="true" />
+  </Target>
+
+  <Target Name="RunInput">
+    <day08.HashTask FilePath="input.txt" />
+    <day08.HashTask2 FilePath="input.txt" />
+  </Target>
+
+</Project>

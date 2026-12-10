@@ -48,3 +48,8 @@ I was happy when part 1 worked like charm. Then part 2 came and there is no solu
 ![neato-graph-for-input](./day07/graphviz-input.png)
 
 That got me thinking along the lines of ILP and matrices -> it's just set of equations for Gaussian. I am not implementing that (wouldn't even know how), so NumPy to the rescue with data transformation. I am just happy to figure out what is the solution.
+
+## Day 08
+I was prepared! Seeing the wording, I was sure I can handle the bytes coming in part 2, clean disk, using msbuild, ideal for putting stuff on disk. Then 1e14 arrived...
+
+I was sure there must be some recursion with caching, or periodic repetition. I've focused on the periodicity. I've read about hashing, Knuth-Morris-Pratt, parity flipping and matching, factor complexity... nothing. Didn't felt like it matches this problem. I needed something that for position `x` tells you it came from `y`. And the answer was just the formula `n(n - 1) / 2`. That's the range you add at every iteration and we just need to walk backwards.
