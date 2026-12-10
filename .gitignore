@@ -71,3 +71,4 @@ nunit-*.xml
 # Hide research folders and files
 cpsat_check/
 **/research/
+**/msbuild.log

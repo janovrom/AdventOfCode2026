@@ -53,3 +53,11 @@ That got me thinking along the lines of ILP and matrices -> it's just set of equ
 I was prepared! Seeing the wording, I was sure I can handle the bytes coming in part 2, clean disk, using msbuild, ideal for putting stuff on disk. Then 1e14 arrived...
 
 I was sure there must be some recursion with caching, or periodic repetition. I've focused on the periodicity. I've read about hashing, Knuth-Morris-Pratt, parity flipping and matching, factor complexity... nothing. Didn't felt like it matches this problem. I needed something that for position `x` tells you it came from `y`. And the answer was just the formula `n(n - 1) / 2`. That's the range you add at every iteration and we just need to walk backwards.
+
+## Day 09
+The first part was simple. Just properly follow the rules. Second part? I needed to search for what that problem is. One circuit? All visited exactly once? It looks like its Hamiltonian cycle. I let the AI make a solver for it instead of converting to different format and testing some tool online. Getting to understand what the problem is was enough for me.
+
+## Day 10
+That's going for broadcasting right? The first part is simple search so part 2 will be broadcasting to all robots at once, right?
+
+It was and now I have been waiting for 20 minutes for the second maze in my input :D

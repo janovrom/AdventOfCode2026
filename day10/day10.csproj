@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <UsingTask TaskName="day10.FloodFillTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="day10.BroadcastFloodFillTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+
+  <Target Name="RunTestInput" DependsOnTargets="Build">
+    <day10.FloodFillTask FilePath="test_input.txt" />
+    <day10.BroadcastFloodFillTask FilePath="test_input.txt" />
+  </Target>
+
+  <Target Name="RunInput" DependsOnTargets="Build">
+    <day10.FloodFillTask FilePath="input.txt" />
+    <day10.BroadcastFloodFillTask FilePath="input.txt" />
+  </Target>
+</Project>
