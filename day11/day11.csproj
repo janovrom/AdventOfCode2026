@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <UsingTask TaskName="day11.AccumulatorTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+  <UsingTask TaskName="day11.IterativeAccumulatorTask" AssemblyFile="$(TargetPath)" TaskFactory="TaskHostFactory" />
+
+  <Target Name="RunTestInput" DependsOnTargets="Build">
+    <day11.AccumulatorTask InputFile="test_input.txt" InitialAccumulator="2026" />
+    <day11.IterativeAccumulatorTask InputFile="test_input.txt" InitialAccumulator="2026" />
+  </Target>
+
+  <Target Name="RunInput" DependsOnTargets="Build">
+    <day11.AccumulatorTask InputFile="input.txt" InitialAccumulator="2026" />
+    <day11.IterativeAccumulatorTask InputFile="input.txt" InitialAccumulator="2026" />
+  </Target>
+
+</Project>

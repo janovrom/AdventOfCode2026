@@ -67,6 +67,7 @@ nunit-*.xml
 **/reduced_input.*.dot
 **/input.*.dot
 **/input.*.txt
+**/.venv
 
 # Hide research folders and files
 cpsat_check/
