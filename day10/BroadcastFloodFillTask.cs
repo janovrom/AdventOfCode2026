@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
+using System.Numerics;
 using System.Threading;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
@@ -94,24 +95,19 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
         // At least one robot has to move on the shortest path
         // Rank each possible move based on the distances from the ends
 
-        // State array for BFS
-        // Positions of all robots in a flat array (x, y for each robot)
-        // Instructions provided to robots
-        State state = new State(maze.Robots.Length);
-        for (int i = 0; i < maze.Robots.Length; i++)
-        {
-            state.Positions[i * 2] = maze.Robots[i].Item1;
-            state.Positions[i * 2 + 1] = maze.Robots[i].Item2;
-        }
+        // The positions of all robots are packed into a single ulong (see PackedMaze)
+        // The number of instructions given so far is stored next to the key
+        PackedMaze packed = PackedMaze.Create(maze, distances);
+        ulong startKey = packed.StartKey;
 
         CancellationToken token = _Cts.Token;
 
-        state.Instructions = 0; // Initialize instructions to 0
-
-        PriorityQueue<State, int> q = new PriorityQueue<State, int>();
+        PriorityQueue<(ulong Key, int Moves), int> q = new();
         // If we were in state but with lower distance, we can skip it
-        Dictionary<State, int> visited = new(new DictionarStateComparer());
-        q.Enqueue(state, RankState(state, distances));
+        Dictionary<ulong, int> visited = new();
+        q.Enqueue((startKey, 0), packed.LowerBound(startKey));
+
+        Span<ulong> nextKeys = stackalloc ulong[_Directions.Length];
 
         long bestScore = long.MaxValue;
 
@@ -148,65 +144,66 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
                 Report("progress");
             }
 
-            var currentState = q.Dequeue();
+            var (currentKey, currentMoves) = q.Dequeue();
             long t1 = Stopwatch.GetTimestamp();
             dequeueTicks += t1 - t0;
 
             // Stopping condition: best score is better than or equal to the current state's instructions
-            if (bestScore <= currentState.Instructions + LowerBound(currentState, distances))
+            if (bestScore <= currentMoves + packed.LowerBound(currentKey))
             {
                 rejected++;
                 continue;
             }
 
             // Stopping condition: if all robots are on the ends
-            bool allOnEnds = true;
-            for (int i = 0; i < currentState.Positions.Length / 2; i++)
-            {
-                int x = currentState.Positions[i * 2];
-                int y = currentState.Positions[i * 2 + 1];
-                if (distances[x, y] != 0)
-                {
-                    allOnEnds = false;
-                    break;
-                }
-            }
+            bool allOnEnds = packed.AllOnEnds(currentKey);
 
             long t2 = Stopwatch.GetTimestamp();
             endCheckTicks += t2 - t1;
 
             if (allOnEnds)
             {
-                totalDistance = (long)currentState.Instructions;
+                totalDistance = currentMoves;
                 bestScore = Math.Min(bestScore, totalDistance);
                 break;
             }
 
-            // Process the current state and generate new states based on possible moves
-            var nextStates = PossibleMoves(currentState, maze);
+            // Generate new states for all directions, skipping moves where no robot moves
+            int nextCount = 0;
+            for (int d = 0; d < _Directions.Length; d++)
+            {
+                ulong moved = packed.Move(currentKey, d);
+                if (moved != currentKey)
+                    nextKeys[nextCount++] = moved;
+            }
+
             long t3 = Stopwatch.GetTimestamp();
             movesTicks += t3 - t2;
-            generated += nextStates.Count;
-            foreach (var nextState in nextStates)
+            generated += nextCount;
+            int nextMoves = currentMoves + 1;
+            for (int n = 0; n < nextCount; n++)
             {
+                ulong nextKey = nextKeys[n];
+                int lowerBound = packed.LowerBound(nextKey);
+
                 // Reject states that can't beat the best score even in the ideal case
-                if (bestScore <= nextState.Instructions + LowerBound(nextState, distances))
+                if (bestScore <= nextMoves + lowerBound)
                 {
                     rejected++;
                     continue;
                 }
 
                 long v0 = Stopwatch.GetTimestamp();
-                if (visited.TryGetValue(nextState, out int prevDistance) && prevDistance <= nextState.Instructions)
+                if (visited.TryGetValue(nextKey, out int prevDistance) && prevDistance <= nextMoves)
                 {
                     skipped++;
                     visitedTicks += Stopwatch.GetTimestamp() - v0;
                     continue;
                 }
-                visited[nextState] = nextState.Instructions;
+                visited[nextKey] = nextMoves;
                 long v1 = Stopwatch.GetTimestamp();
                 visitedTicks += v1 - v0;
-                q.Enqueue(nextState, RankState(nextState, distances));
+                q.Enqueue((nextKey, nextMoves), nextMoves + lowerBound);
                 enqueued++;
                 enqueueTicks += Stopwatch.GetTimestamp() - v1;
             }
@@ -221,223 +218,128 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
         return totalDistance;
     }
 
-    // Admissible bound: every move shifts a robot by at most one cell,
-    // so at least as many moves are needed as the farthest robot's distance to an end
-    private static int LowerBound(State state, int[,] distances)
+    // Positions of all robots packed into one ulong. Each robot only ever visits the cells it can reach,
+    // so its position is stored as an index into that set, using just enough bits for it.
+    private sealed class PackedMaze
     {
-        int max = 0;
-        for (int i = 0; i < state.Positions.Length / 2; i++)
-        {
-            int d = distances[state.Positions[i * 2], state.Positions[i * 2 + 1]];
-            if (d > max)
-                max = d;
-        }
-        return max;
-    }
+        private int[] _Shifts = [];
+        private ulong[] _Masks = [];
+        // Per robot: distance to the nearest end for each local cell
+        private int[][] _Distances = [];
+        // Per robot and direction: local cell after moving (stays in place when hitting a wall)
+        private int[][][] _Next = [];
 
-    private static int RankState(State state, int[,] distances)
-    {
-        // Lower bound plus instructions gives a ranking for the state
-        return state.Instructions + LowerBound(state, distances);
-    }
+        // Every robot starts at its local cell 0
+        public ulong StartKey => 0;
 
-    private static List<State> PossibleMoves(State state, Maze maze)
-    {
-        // Foreach robot find all possible moves (up, down, left, right)
-        // They move at the same time in the given direction
-        var moves = new List<State>();
-        foreach (var direction in _Directions)
+        public static PackedMaze Create(Maze maze, int[,] distances)
         {
-            var newState = state.Clone();
-            newState.Move(direction.Item1, direction.Item2);
-            moves.Add(newState);
-        }
-
-        // If robots hits a wall, it's just not moving. Reset their position to the original state.
-        moves.ForEach(move =>
-        {
-            for (int i = 0; i < move.Positions.Length / 2; i++)
+            int rows = maze.Grid.GetLength(0);
+            int cols = maze.Grid.GetLength(1);
+            int robotCount = maze.Robots.Length;
+            var packed = new PackedMaze
             {
-                int x = move.Positions[i * 2];
-                int y = move.Positions[i * 2 + 1];
-                if (maze.Grid[x, y] == Cell.Wall)
+                _Shifts = new int[robotCount],
+                _Masks = new ulong[robotCount],
+                _Distances = new int[robotCount][],
+                _Next = new int[robotCount][][]
+            };
+
+            int totalBits = 0;
+            for (int r = 0; r < robotCount; r++)
+            {
+                // BFS over the cells reachable by the robot; the visiting order gives the local indices
+                var (sx, sy) = maze.Robots[r];
+                var local = new int[rows, cols];
+                for (int i = 0; i < rows; i++)
+                    for (int j = 0; j < cols; j++)
+                        local[i, j] = -1;
+
+                var cells = new List<(int X, int Y)> { (sx, sy) };
+                local[sx, sy] = 0;
+                for (int c = 0; c < cells.Count; c++)
                 {
-                    move.Positions[i * 2] = state.Positions[i * 2];
-                    move.Positions[i * 2 + 1] = state.Positions[i * 2 + 1];
+                    var (x, y) = cells[c];
+                    foreach (var (dx, dy) in _Directions)
+                    {
+                        int nx = x + dx;
+                        int ny = y + dy;
+                        if (nx >= 0 && nx < rows && ny >= 0 && ny < cols &&
+                            maze.Grid[nx, ny] != Cell.Wall && local[nx, ny] == -1)
+                        {
+                            local[nx, ny] = cells.Count;
+                            cells.Add((nx, ny));
+                        }
+                    }
                 }
-            }
-        });
 
-        // Check if move is valid
-        // inside bounds 
-        // at least one robot not hitting walls
-        // at least one robot moved
-        moves.RemoveAll(move =>
-        {
-            bool valid = false;
-            for (int i = 0; i < move.Positions.Length / 2; i++)
-            {
-                int x = move.Positions[i * 2];
-                int y = move.Positions[i * 2 + 1];
-                
-                if (x < 0 || x >= maze.Grid.GetLength(0) || y < 0 || y >= maze.Grid.GetLength(1) || maze.Grid[x, y] == Cell.Wall)
-                    continue;
-
-                valid = true;
-            }
-            return !valid;
-        });
-
-        moves.RemoveAll(move =>
-        {
-            bool moved = false;
-            for (int i = 0; i < move.Positions.Length / 2; i++)
-            {
-                if (move.Positions[i * 2] != state.Positions[i * 2] || move.Positions[i * 2 + 1] != state.Positions[i * 2 + 1])
+                packed._Distances[r] = new int[cells.Count];
+                packed._Next[r] = new int[_Directions.Length][];
+                for (int d = 0; d < _Directions.Length; d++)
                 {
-                    moved = true;
-                    break;
+                    packed._Next[r][d] = new int[cells.Count];
                 }
+
+                for (int c = 0; c < cells.Count; c++)
+                {
+                    var (x, y) = cells[c];
+                    packed._Distances[r][c] = distances[x, y];
+                    for (int d = 0; d < _Directions.Length; d++)
+                    {
+                        int nx = x + _Directions[d].Item1;
+                        int ny = y + _Directions[d].Item2;
+                        bool open = nx >= 0 && nx < rows && ny >= 0 && ny < cols && local[nx, ny] != -1;
+                        packed._Next[r][d][c] = open ? local[nx, ny] : c;
+                    }
+                }
+
+                int bits = BitOperations.Log2((uint)Math.Max(cells.Count - 1, 1)) + 1;
+                packed._Shifts[r] = totalBits;
+                packed._Masks[r] = (1UL << bits) - 1;
+                totalBits += bits;
             }
-            return !moved;
-        });
 
-        return moves;
-    }
+            if (totalBits > 64)
+                throw new NotSupportedException($"Robot positions need {totalBits} bits, which doesn't fit into 64 bits.");
 
-    // Compare only positions, ignore instructions
-    private class DictionarStateComparer : IEqualityComparer<State>
-    {
-        public bool Equals(State? x, State? y)
+            return packed;
+        }
+
+        private int LocalCell(ulong key, int robot) => (int)((key >> _Shifts[robot]) & _Masks[robot]);
+
+        // Admissible bound: every move shifts a robot by at most one cell,
+        // so at least as many moves are needed as the farthest robot's distance to an end
+        public int LowerBound(ulong key)
         {
-            if (x == null || y == null)
-                return false;
-            if (x.Positions.Length != y.Positions.Length)
-                return false;
-            for (int i = 0; i < x.Positions.Length; i++)
+            int max = 0;
+            for (int r = 0; r < _Shifts.Length; r++)
             {
-                if (x.Positions[i] != y.Positions[i])
+                int d = _Distances[r][LocalCell(key, r)];
+                if (d > max)
+                    max = d;
+            }
+            return max;
+        }
+
+        public bool AllOnEnds(ulong key)
+        {
+            for (int r = 0; r < _Shifts.Length; r++)
+            {
+                if (_Distances[r][LocalCell(key, r)] != 0)
                     return false;
             }
             return true;
         }
 
-        public int GetHashCode(State obj)
+        // All robots move at the same time in the given direction
+        public ulong Move(ulong key, int direction)
         {
-            int hash = 17;
-            foreach (var pos in obj.Positions)
+            ulong result = 0;
+            for (int r = 0; r < _Shifts.Length; r++)
             {
-                hash = (hash * 31) + pos;
+                result |= (ulong)_Next[r][direction][LocalCell(key, r)] << _Shifts[r];
             }
-            return hash;
-        }
-    }
-
-    private class State
-    {
-        public int[] Positions { get; set; }
-        public int Instructions { get; set; }
-
-        public State(int robotCount)
-        {
-            Positions = new int[robotCount * 2];
-            Instructions = 0;
-        }
-
-        public void Move(int dx, int dy)
-        {
-            for (int i = 0; i < Positions.Length / 2; i++)
-            {
-                Positions[i * 2] += dx;
-                Positions[i * 2 + 1] += dy;
-            }
-
-            Instructions++;
-        }
-
-        public State Clone()
-        {
-            var clone = new State(Positions.Length / 2);
-            Array.Copy(Positions, clone.Positions, Positions.Length);
-            clone.Instructions = Instructions;
-            return clone;
-        }
-
-        public override bool Equals(object? obj)
-        {
-            if (obj is State other)
-            {
-                if (Instructions != other.Instructions)
-                    return false;
-                if (Positions.Length != other.Positions.Length)
-                    return false;
-                for (int i = 0; i < Positions.Length; i++)
-                {
-                    if (Positions[i] != other.Positions[i])
-                        return false;
-                }
-                return true;
-            }
-            return false;
-        }
-
-        public override int GetHashCode()
-        {
-            int hash = Instructions;
-            foreach (var pos in Positions)
-            {
-                hash = (hash * 31) + pos;
-            }
-            return hash;
-        }
-    }
-
-    private static string PathForRobot(int[,] distances, int x, int y)
-    {
-        var path = new List<char>();
-        GetPath(distances, x, y, path);
-        path.Reverse();
-        path = path.Select(c => c switch
-        {
-            'R' => 'L',
-            'L' => 'R',
-            'U' => 'D',
-            'D' => 'U',
-            _ => c
-        }).ToList();
-        return new string(path.ToArray());
-    }
-
-    private static void GetPath(int[,] distances, int x, int y, List<char> path)
-    {
-        // Backpropagate from the end to the start to find the path
-        // By following the smallest value from current cell to 0
-        int currentDistance = distances[x, y];
-
-        if (currentDistance == 0)
-            return;
-
-        for (int i = 0; i < _Directions.Length; i++)
-        {
-            // There is only one value that leads to the previous cell in the path
-            // It has value one less than the current cell's distance
-            var (dx, dy) = _Directions[i];
-            int nx = x + dx;
-            int ny = y + dy;
-            if (nx >= 0 && nx < distances.GetLength(0) && ny >= 0 && ny < distances.GetLength(1) &&
-                distances[nx, ny] == currentDistance - 1)
-            {
-                path.Add(i switch
-                {
-                    0 => 'R',
-                    1 => 'D',
-                    2 => 'L',
-                    3 => 'U',
-                    _ => throw new ArgumentException($"Invalid direction index: {i}")
-                });
-                GetPath(distances, nx, ny, path);
-                return;
-            }
+            return result;
         }
     }
 
