@@ -179,7 +179,7 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
             {
                 totalDistance = (long)currentState.Instructions;
                 bestScore = Math.Min(bestScore, totalDistance);
-                continue;
+                break;
             }
 
             // Process the current state and generate new states based on possible moves
@@ -187,8 +187,6 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
             long t3 = Stopwatch.GetTimestamp();
             movesTicks += t3 - t2;
             generated += nextStates.Count;
-            // Rank the next states based on the distances from the ends
-            nextStates.Sort((a, b) => RankState(a, distances).CompareTo(RankState(b, distances)));
             foreach (var nextState in nextStates)
             {
                 // Reject states that can't beat the best score even in the ideal case
@@ -239,16 +237,8 @@ public class BroadcastFloodFillTask : Microsoft.Build.Utilities.Task, Microsoft.
 
     private static int RankState(State state, int[,] distances)
     {
-        // Better ranking: sum of distances for all robots to the nearest end
-        int totalDistance = 1;
-        for (int i = 0; i < state.Positions.Length / 2; i++)
-        {
-            int x = state.Positions[i * 2];
-            int y = state.Positions[i * 2 + 1];
-            if (x >= 0 && x < distances.GetLength(0) && y >= 0 && y < distances.GetLength(1))
-                totalDistance += distances[x, y];
-        }
-        return totalDistance * state.Instructions + LowerBound(state, distances);
+        // Lower bound plus instructions gives a ranking for the state
+        return state.Instructions + LowerBound(state, distances);
     }
 
     private static List<State> PossibleMoves(State state, Maze maze)

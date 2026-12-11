@@ -60,4 +60,4 @@ The first part was simple. Just properly follow the rules. Second part? I needed
 ## Day 10
 That's going for broadcasting right? The first part is simple search so part 2 will be broadcasting to all robots at once, right?
 
-It was and now I have been waiting for 20 minutes for the second maze in my input :D
+It was and now I have been waiting for 20 minutes for the second maze in my input :D After several rounds of pruning (and reporting made, so that I can see what is taking up the space), I got nice results within seconds. First, I reused the solution from part 1 to get distances from flood fill, but from the end. That serves as one term for the heuristic in priority queue: prioritize smallest distance to the end plus shortest number of steps. Not sure if it's A*, but the rank heuristic ended the same.
