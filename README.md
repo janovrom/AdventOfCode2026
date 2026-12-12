@@ -64,3 +64,6 @@ It was and now I have been waiting for 20 minutes for the second maze in my inpu
 
 ## Day 11
 Follow instructions and get the result. Part 1 was very straightforward. For part 2, I first tried brute-forcing some ranges to see how the output behaves. I found a range for 2026 but it was extremely big. All the other places were just linear. That got me thinking about ranges and one AoC task I've previously did - merging ranges and doing it in reverse. If we know the final number, we can just apply math, it's all just addition, so we just transform the value. In case of condition. We split the space into two - where evaluated and when skipped. That gives two values and the next split is done for all of them. And that's it, evaluate ranges, merge them (even the test input had some ranges like 421-424) so that we don't explode the space.
+
+## Day 12
+For this puzzle, the understanding was "easier" than the actual implementation. With the amounts right away for part 1 it was clear I can't just recursively solve this in memory. I've noticed that every maze in the input has 4 entrances/exits and not all have to be connected. That means it's possible to evaluate it one by one and collapse. More in the task itself, since I tend to write down a lot in the code before actually writing it.
