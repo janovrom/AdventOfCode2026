@@ -1,0 +1,20 @@
+Room T: left openings (rows) [2, 7, 12, 17, 22], right openings [2, 7, 12, 17, 22]
+  shortest left->right = 40, number of distinct shortest paths = 1
+  left openings that reach the right border: [12]
+  right openings reachable from the left border: [12]
+  middle row is 12; connected openings away from the middle: left [], right []
+  opening-to-opening distances (rows = left openings, cols = right openings, - = no path):
+    left   2: - - - - -
+    left   7: - - - - -
+    left  12: - - 40 - -
+    left  17: - - - - -
+    left  22: - - - - -
+
+Room t: left openings (rows) [2, 7, 12, 17, 22], right openings [2, 7, 12, 17, 22]
+  no left->right path at all
+
+Room 9: left openings (rows) [2, 7, 12, 17, 22], right openings [2, 7, 12, 17, 22]
+  no left->right path at all
+
+Room 2: left openings (rows) [2, 7, 12, 17, 22], right openings [2, 7, 12, 17, 22]
+  no left->right path at all

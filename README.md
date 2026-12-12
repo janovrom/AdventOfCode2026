@@ -67,3 +67,5 @@ Follow instructions and get the result. Part 1 was very straightforward. For par
 
 ## Day 12
 For this puzzle, the understanding was "easier" than the actual implementation. With the amounts right away for part 1 it was clear I can't just recursively solve this in memory. I've noticed that every maze in the input has 4 entrances/exits and not all have to be connected. That means it's possible to evaluate it one by one and collapse. More in the task itself, since I tend to write down a lot in the code before actually writing it.
+
+I am attaching investigation into the input data. By all logic, just taking the 5x5 recursive layout and taking only the 4 middle entrances should not be enough. But based on the data, all the other are dead ends.

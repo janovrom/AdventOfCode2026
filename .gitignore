@@ -68,6 +68,8 @@ nunit-*.xml
 **/input.*.dot
 **/input.*.txt
 **/.venv
+**/input/**
+**/__pycache__/
 
 # Hide research folders and files
 cpsat_check/
